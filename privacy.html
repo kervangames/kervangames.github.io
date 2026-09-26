@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>Privacy Policy / Gizlilik Politikası — Orbiter | Kervan Games</title>
+  <title>Privacy Policy / Gizlilik Politikası | Kervan Games</title>
   <style>
     :root { color-scheme: light dark; --bg: #ffffff; --text: #1a1a1a; --muted: #666; --border: #dedede; --accent: #0066cc; --panel: #f7f7f7; }
     @media (prefers-color-scheme: dark) { :root { --bg: #121212; --text: #f2f2f2; --muted: #aaa; --border: #343434; --accent: #6ab0ff; --panel: #1c1c1c; } }
@@ -14,9 +14,10 @@
     h2 { font-size: 20px; line-height: 1.35; margin-top: 36px; }
     h3 { font-size: 17px; margin-top: 24px; }
     .updated { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
-    .language-switch { display: flex; gap: 8px; margin-bottom: 28px; }
-    .language-switch button { appearance: none; border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px; color: var(--text); background: var(--panel); font: inherit; font-size: 14px; cursor: pointer; }
-    .language-switch button.active { color: var(--bg); background: var(--text); border-color: var(--text); }
+    .switch-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; margin-bottom: 28px; }
+    .game-switch, .language-switch { display: flex; gap: 8px; }
+    .game-switch button, .language-switch button { appearance: none; border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px; color: var(--text); background: var(--panel); font: inherit; font-size: 14px; cursor: pointer; }
+    .game-switch button.active, .language-switch button.active { color: var(--bg); background: var(--text); border-color: var(--text); }
     .notice { padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
     a { color: var(--accent); }
     ul { padding-left: 22px; }
@@ -26,12 +27,18 @@
   </style>
 </head>
 <body>
-  <div class="language-switch" role="group" aria-label="Language / Dil">
-    <button id="lang-en" type="button" onclick="setLanguage('en')">English</button>
-    <button id="lang-tr" type="button" onclick="setLanguage('tr')">Türkçe</button>
+  <div class="switch-row">
+    <div class="game-switch" role="group" aria-label="Game / Oyun">
+      <button id="game-orbiter" type="button" onclick="setGame('orbiter')">Orbiter</button>
+      <button id="game-pangdom" type="button" onclick="setGame('pangdom')">Pangdom</button>
+    </div>
+    <div class="language-switch" role="group" aria-label="Language / Dil">
+      <button id="lang-en" type="button" onclick="setLanguage('en')">English</button>
+      <button id="lang-tr" type="button" onclick="setLanguage('tr')">Türkçe</button>
+    </div>
   </div>
 
-  <main data-language="en">
+  <main data-language="en" data-game="orbiter">
     <h1>Privacy Policy</h1>
     <p class="updated">Last updated: 12 August 2026</p>
     <p>This Privacy Policy explains how Kervan Games ("Kervan Games", "we", "us") handles information in connection with the mobile game <strong>Orbiter: Ring Rush</strong> (the "Game").</p>
@@ -90,7 +97,7 @@
     <p>Questions or privacy requests: <a href="mailto:kervangames@outlook.com">kervangames@outlook.com</a></p>
   </main>
 
-  <main data-language="tr">
+  <main data-language="tr" data-game="orbiter">
     <h1>Gizlilik Politikası</h1>
     <p class="updated">Son güncelleme: 12 Ağustos 2026</p>
     <p>Bu Gizlilik Politikası, Kervan Games'in ("Kervan Games", "biz") <strong>Orbiter: Ring Rush</strong> mobil oyunuyla ("Oyun") bağlantılı bilgileri nasıl işlediğini açıklar.</p>
@@ -149,24 +156,157 @@
     <p>Sorularınız veya gizlilik talepleriniz için: <a href="mailto:kervangames@outlook.com">kervangames@outlook.com</a></p>
   </main>
 
+
+  <main data-language="en" data-game="pangdom">
+    <h1>Pangdom Privacy Policy</h1>
+    <p class="updated">Last updated: 26 September 2026</p>
+    <p>This section explains how Kervan Games ("Kervan Games", "we", "us") handles information in connection with the mobile game <strong>Pangdom</strong>.</p>
+
+    <h2>Information We Process</h2>
+    <p>Pangdom does not ask for your real name, email address, phone number, or a password. Online features create an anonymous PlayFab player account so co-op sessions and game progress can work.</p>
+    <ul>
+      <li><strong>Account and device identifiers:</strong> an installation-specific identifier and a PlayFab player ID. PlayFab may also process standard connection information such as IP address, device type, operating system, language, country or approximate region, app version, and service diagnostics.</li>
+      <li><strong>Profile data:</strong> the nickname you choose and your selected character. Your nickname and character are visible to the other player in your co-op room.</li>
+      <li><strong>Progress and economy data:</strong> unlocked levels, earned coins, owned and selected characters, settings, and related save information.</li>
+      <li><strong>Co-op session data:</strong> room and member identifiers, readiness state, selected level, connection routing data, and transient gameplay actions needed to synchronize two players.</li>
+      <li><strong>Purchase data:</strong> product identifier, transaction state, and entitlement delivery data for consumable coin packs. Payment details are handled by Apple or Google and are not received by Kervan Games.</li>
+      <li><strong>Support data:</strong> if you choose to send feedback or a deletion request, your email app can include the device model, operating system, game version, nickname, and PlayFab ID so we can investigate or locate the profile.</li>
+    </ul>
+    <p class="notice"><strong>No advertising:</strong> Pangdom does not currently include an advertising SDK, show ads, or process an advertising identifier for advertising.</p>
+
+    <h2>How We Use Information</h2>
+    <ul>
+      <li>Create and maintain the anonymous player profile and save progress.</li>
+      <li>Create private co-op rooms, connect two players, and synchronize gameplay.</li>
+      <li>Deliver purchased coin packs and restore supported store state.</li>
+      <li>Protect service integrity, diagnose connection problems, and respond to support or privacy requests.</li>
+      <li>Comply with legal obligations and enforce our rules.</li>
+    </ul>
+
+    <h2>Local Storage</h2>
+    <p>Nickname, settings, progress, owned characters, coin balance, and one-time migration markers may also be stored locally on your device. Removing the app may remove local data, but it does not by itself guarantee deletion of the PlayFab profile.</p>
+
+    <h2>Third-Party Services</h2>
+    <ul>
+      <li><strong>Microsoft PlayFab and PlayFab Party</strong> — anonymous player accounts, saved player data, lobby and co-op networking. See the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a>.</li>
+      <li><strong>Apple App Store / Google Play and Unity IAP</strong> — store product information, purchase processing, and consumable entitlement delivery. See <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy</a> and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</li>
+    </ul>
+
+    <h2>Retention, Deletion, and Your Rights</h2>
+    <p>We retain the online profile and progression data for as long as needed to provide the game, protect the service, meet legal requirements, and resolve disputes. Co-op gameplay packets are transient, although service providers may retain limited operational or security logs under their own policies.</p>
+    <p class="notice"><strong>Request account and data deletion:</strong> in Pangdom, open <strong>Settings → Data → Delete My Data</strong> and confirm. The game opens a prepared deletion request addressed to <a href="mailto:kervangames@outlook.com?subject=Pangdom%20Data%20Deletion%20Request">kervangames@outlook.com</a>. You can also use that email link directly. Include your PlayFab ID or nickname if available so we can locate the anonymous profile.</p>
+    <p>After verification, we request deletion of the active Pangdom title profile and associated nickname, progression, economy, and custom player data. Microsoft may retain limited security, fraud-prevention, legal, dispute, or backup records under its own retention rules. Kervan Games does not use retained service records to restore a deleted profile.</p>
+    <p>Depending on your location, you may have rights to access, correct, delete, restrict, or object to processing of personal data and to lodge a complaint with a data protection authority.</p>
+
+    <h2>Children</h2>
+    <p>Pangdom is intended for a general audience and is not directed to children under 13. We do not knowingly ask children for real-world contact information. Contact us if you believe a child has provided personal information.</p>
+
+    <h2>International Transfers and Security</h2>
+    <p>Service providers may process information in countries other than yours. We and our providers use reasonable technical and organizational safeguards, but no transmission or storage method is completely secure.</p>
+
+    <h2>Changes and Contact</h2>
+    <p>We may update this policy when Pangdom or legal requirements change. We will update the date on this page. Questions, feedback, and privacy requests: <a href="mailto:kervangames@outlook.com">kervangames@outlook.com</a>.</p>
+  </main>
+
+  <main data-language="tr" data-game="pangdom">
+    <h1>Pangdom Gizlilik Politikası</h1>
+    <p class="updated">Son güncelleme: 26 Eylül 2026</p>
+    <p>Bu bölüm, Kervan Games'in ("Kervan Games", "biz") <strong>Pangdom</strong> mobil oyunuyla bağlantılı bilgileri nasıl işlediğini açıklar.</p>
+
+    <h2>İşlediğimiz Bilgiler</h2>
+    <p>Pangdom sizden gerçek adınızı, e-posta adresinizi, telefon numaranızı veya bir parola girmenizi istemez. Çevrim içi özellikler, co-op oturumlarının ve oyun ilerlemesinin çalışması için anonim bir PlayFab oyuncu hesabı oluşturur.</p>
+    <ul>
+      <li><strong>Hesap ve cihaz tanımlayıcıları:</strong> kuruluma özel bir tanımlayıcı ve PlayFab oyuncu kimliği. PlayFab; IP adresi, cihaz türü, işletim sistemi, dil, ülke veya yaklaşık bölge, uygulama sürümü ve servis tanılaması gibi standart bağlantı bilgilerini de işleyebilir.</li>
+      <li><strong>Profil verileri:</strong> seçtiğiniz kullanıcı adı ve karakter. Kullanıcı adınız ile karakteriniz co-op odanızdaki diğer oyuncuya görünür.</li>
+      <li><strong>İlerleme ve ekonomi verileri:</strong> açılan bölümler, kazanılan coinler, sahip olunan ve seçilen karakterler, ayarlar ve ilgili kayıt bilgileri.</li>
+      <li><strong>Co-op oturum verileri:</strong> iki oyuncuyu bağlamak ve eşitlemek için gereken oda/üye kimlikleri, hazır durumu, seçilen bölüm, bağlantı yönlendirme bilgileri ve geçici oynanış hareketleri.</li>
+      <li><strong>Satın alma verileri:</strong> tüketilebilir coin paketlerinin ürün kimliği, işlem durumu ve teslim bilgileri. Ödeme ayrıntıları Apple veya Google tarafından işlenir ve Kervan Games'e ulaşmaz.</li>
+      <li><strong>Destek verileri:</strong> geri bildirim veya silme talebi göndermeyi seçerseniz e-posta uygulamanız; sorunu inceleyebilmemiz veya profili bulabilmemiz için cihaz modeli, işletim sistemi, oyun sürümü, kullanıcı adı ve PlayFab kimliğini ekleyebilir.</li>
+    </ul>
+    <p class="notice"><strong>Reklam yoktur:</strong> Pangdom şu anda reklam SDK'sı içermez, reklam göstermez ve reklam amacıyla reklam tanımlayıcısı işlemez.</p>
+
+    <h2>Bilgileri Nasıl Kullanıyoruz</h2>
+    <ul>
+      <li>Anonim oyuncu profilini oluşturmak, sürdürmek ve ilerlemeyi kaydetmek.</li>
+      <li>Özel co-op odaları kurmak, iki oyuncuyu bağlamak ve oynanışı eşitlemek.</li>
+      <li>Satın alınan coin paketlerini teslim etmek ve desteklenen mağaza durumunu geri yüklemek.</li>
+      <li>Servis bütünlüğünü korumak, bağlantı sorunlarını teşhis etmek ve destek/gizlilik taleplerini yanıtlamak.</li>
+      <li>Yasal yükümlülüklere uymak ve kurallarımızı uygulamak.</li>
+    </ul>
+
+    <h2>Yerel Depolama</h2>
+    <p>Kullanıcı adı, ayarlar, ilerleme, sahip olunan karakterler, coin bakiyesi ve tek seferlik geçiş işaretleri cihazınızda yerel olarak da tutulabilir. Uygulamayı kaldırmak yerel verileri silebilir; ancak bu işlem PlayFab profilinin silindiğini tek başına garanti etmez.</p>
+
+    <h2>Üçüncü Taraf Hizmetleri</h2>
+    <ul>
+      <li><strong>Microsoft PlayFab ve PlayFab Party</strong> — anonim oyuncu hesapları, kayıtlı oyuncu verileri, lobi ve co-op ağı. <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Gizlilik Bildirimi</a>.</li>
+      <li><strong>Apple App Store / Google Play ve Unity IAP</strong> — mağaza ürün bilgileri, satın alma işlemleri ve tüketilebilir hakların teslimi. <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Gizlilik</a> ve <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Gizlilik Politikası</a>.</li>
+    </ul>
+
+    <h2>Saklama, Silme ve Haklarınız</h2>
+    <p>Çevrim içi profili ve ilerleme verilerini oyunu sunmak, servisi korumak, yasal gereklilikleri karşılamak ve uyuşmazlıkları çözmek için gerektiği sürece saklarız. Co-op oynanış paketleri geçicidir; servis sağlayıcılar kendi politikaları uyarınca sınırlı operasyon veya güvenlik kayıtları tutabilir.</p>
+    <p class="notice"><strong>Hesap ve veri silme talebi:</strong> Pangdom içinde <strong>Ayarlar → Veriler → Verilerimi Sil</strong> yolunu açıp onaylayın. Oyun, <a href="mailto:kervangames@outlook.com?subject=Pangdom%20Veri%20Silme%20Talebi">kervangames@outlook.com</a> adresine hazırlanmış bir silme talebi açar. Bu e-posta bağlantısını doğrudan da kullanabilirsiniz. Anonim profili bulabilmemiz için varsa PlayFab kimliğinizi veya kullanıcı adınızı ekleyin.</p>
+    <p>Doğrulama sonrasında etkin Pangdom oyun profilinin ve ilişkili kullanıcı adı, ilerleme, ekonomi ve özel oyuncu verilerinin silinmesini talep ederiz. Microsoft sınırlı güvenlik, sahtekârlık önleme, yasal, uyuşmazlık veya yedek kayıtlarını kendi saklama kurallarına göre tutabilir. Kervan Games bu servis kayıtlarını silinen profili geri yüklemek için kullanmaz.</p>
+    <p>Bulunduğunuz yere bağlı olarak kişisel verilerinize erişme, düzeltme, silme, işlemeyi kısıtlama veya işlemeye itiraz etme ve bir veri koruma makamına şikâyette bulunma haklarınız olabilir.</p>
+
+    <h2>Çocuklar</h2>
+    <p>Pangdom genel kitleye yöneliktir ve 13 yaş altındaki çocukları hedeflemez. Çocuklardan bilerek gerçek dünyadaki iletişim bilgilerini istemeyiz. Bir çocuğun kişisel bilgi verdiğini düşünüyorsanız bizimle iletişime geçin.</p>
+
+    <h2>Uluslararası Aktarımlar ve Güvenlik</h2>
+    <p>Hizmet sağlayıcılar bilgileri bulunduğunuz ülke dışındaki ülkelerde işleyebilir. Biz ve sağlayıcılarımız makul teknik ve organizasyonel önlemler uygularız; ancak hiçbir aktarım veya saklama yöntemi tamamen güvenli değildir.</p>
+
+    <h2>Değişiklikler ve İletişim</h2>
+    <p>Pangdom veya yasal gereklilikler değiştiğinde bu politikayı güncelleyebiliriz. Sayfadaki tarihi yenileriz. Sorular, geri bildirim ve gizlilik talepleri: <a href="mailto:kervangames@outlook.com">kervangames@outlook.com</a>.</p>
+  </main>
+
   <script>
-    function setLanguage(language) {
-      document.documentElement.lang = language;
-      document.querySelectorAll('[data-language]').forEach(function (section) {
-        section.classList.toggle('active', section.getAttribute('data-language') === language);
+    var currentLanguage = 'en';
+    var currentGame = 'orbiter';
+
+    function refreshPolicy() {
+      document.documentElement.lang = currentLanguage;
+      document.querySelectorAll('[data-language][data-game]').forEach(function (section) {
+        section.classList.toggle('active', section.getAttribute('data-language') === currentLanguage && section.getAttribute('data-game') === currentGame);
       });
       document.querySelectorAll('.language-switch button').forEach(function (button) {
-        var active = button.id === 'lang-' + language;
+        var active = button.id === 'lang-' + currentLanguage;
         button.classList.toggle('active', active);
         button.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
-      try { localStorage.setItem('orbiter-privacy-language', language); } catch (error) {}
+      document.querySelectorAll('.game-switch button').forEach(function (button) {
+        var active = button.id === 'game-' + currentGame;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function setLanguage(language) {
+      currentLanguage = language === 'tr' ? 'tr' : 'en';
+      try { localStorage.setItem('kervan-privacy-language', currentLanguage); } catch (error) {}
+      refreshPolicy();
+    }
+
+    function setGame(game) {
+      currentGame = game === 'pangdom' ? 'pangdom' : 'orbiter';
+      try { localStorage.setItem('kervan-privacy-game', currentGame); } catch (error) {}
+      var url = new URL(window.location.href);
+      url.searchParams.set('game', currentGame);
+      history.replaceState(null, '', url.toString());
+      refreshPolicy();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     var savedLanguage = null;
-    try { savedLanguage = localStorage.getItem('orbiter-privacy-language'); } catch (error) {}
+    var savedGame = null;
+    try {
+      savedLanguage = localStorage.getItem('kervan-privacy-language');
+      savedGame = localStorage.getItem('kervan-privacy-game');
+    } catch (error) {}
+    var queryGame = new URLSearchParams(window.location.search).get('game');
     var deviceLanguage = (navigator.language || 'en').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en';
-    setLanguage(savedLanguage === 'tr' || savedLanguage === 'en' ? savedLanguage : deviceLanguage);
+    currentLanguage = savedLanguage === 'tr' || savedLanguage === 'en' ? savedLanguage : deviceLanguage;
+    currentGame = queryGame === 'pangdom' || queryGame === 'orbiter' ? queryGame : (savedGame === 'pangdom' ? 'pangdom' : 'orbiter');
+    refreshPolicy();
   </script>
 </body>
 </html>
