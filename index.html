@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09141f">
+<meta name="color-scheme" content="dark">
+<title>Kervan Games — Printer Master, Pangdom, Orbiter</title>
+<meta name="description" content="Kervan Games, İstanbul'dan bağımsız bir oyun stüdyosu. Printer Master'ın fragmanını izle, Pangdom ve Orbiter: Ring Rush'ı keşfet.">
+<link rel="canonical" href="https://kervangames.net/">
+<link rel="icon" type="image/svg+xml" href="kg-mark.svg">
+<link rel="preload" as="image" href="kg-workshop.webp">
+<meta property="og:site_name" content="Kervan Games">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kervangames.net/">
+<meta property="og:title" content="Kervan Games — Printer Master">
+<meta property="og:description" content="Build your 3D printing workshop in Printer Master. Watch the official trailer and discover our games.">
+<meta property="og:image" content="https://kervangames.net/kg-share.jpg">
+<meta property="og:image:alt" content="Printer Master — Kervan Games">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function(){
+  let locale = /^tr/i.test(navigator.language || 'tr') ? 'tr' : 'en';
+  try {locale = localStorage.getItem('kg-lang') || locale} catch(e){}
+  const requested = new URLSearchParams(location.search).get('lang');
+  document.documentElement.lang = (['en','tr'].includes(requested) ? requested : locale) === 'en' ? 'en' : 'tr';
+  document.documentElement.classList.add('js');
+})();
+</script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#09141f;--deep:#07111c;--paper:#fff6e5;--mint:#61e6c9;--light:#e2eaf1;--muted:#abc0cc;--line:#ffffff20;--yellow:#ffca54;--measure:min(86%,1320px);color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:12px}
+html:lang(tr) [lang=en],html:lang(en) [lang=tr],html:not(.js) .requires-js,[hidden]{display:none!important}
+body{font-family:"Avenir Next",Avenir,system-ui,-apple-system,"Segoe UI",sans-serif;color:#f5f8fa;background:var(--ink);margin:0;-webkit-font-smoothing:antialiased}
+p,h1,h2,h3,ul,figure{margin:0}a{color:inherit;text-decoration:none}
+button{border:0;padding:0;background:none;cursor:pointer;color:inherit;font:inherit}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:3px solid #90ffe1;outline-offset:5px}
+button,a,img{transition:background-color .18s,color .18s,border-color .18s,transform .22s,opacity .22s}
+img{display:block;max-width:100%;height:auto}
+svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.solid{fill:currentColor;stroke:none}
+.wrap{width:var(--measure);margin-inline:auto}
+.row{display:flex;align-items:center}
+.skip{position:absolute;top:-120px;left:20px;z-index:10;background:#fff;color:#07111c;padding:14px}
+.skip:focus{top:14px}
+header{background:#08131efa;position:relative;z-index:3;border-bottom:1px solid #ffffff14}
+.top{height:clamp(76px,6.45vw,94px);justify-content:space-between;gap:30px}
+.brand{width:clamp(155px,12.6vw,186px);flex:none}
+.brand:hover{opacity:.86}
+nav,.tools,.lang,.contact{font-size:15px;font-weight:650;gap:clamp(24px,3.1vw,48px)}
+nav a{line-height:44px;color:#e1e7ed}
+nav a:hover,footer a:hover,.plain:hover,.inline:hover{color:var(--mint)}
+.tools{gap:24px}
+.lang{gap:8px;font-size:13px;color:#9bafbe}
+.lang svg{width:18px;height:18px;color:#c7d4de;margin-right:2px}
+.lang button{min-height:44px;font-weight:700}
+.lang button[aria-pressed=true],.lang button:hover{color:#fff}
+.lang i{background:#ffffff40;width:1px;height:13px}
+.contact{border:1px solid #d0e3f158;font-size:14px;color:#fff;padding:11px 20px;border-radius:30px;gap:10px}
+.contact svg{width:16px}
+.contact:hover,.round:hover{background:#fff1;border-color:#e0edff93}
+.menu{display:none}
+.hero{position:relative;isolation:isolate;background:var(--deep);overflow:hidden}
+.cover{position:absolute;top:0;bottom:0;right:0;width:79%;z-index:-2;overflow:hidden}
+.cover img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 50%;color:transparent}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#07111c 0%,#07111c 21%,rgba(7,17,28,.92) 28%,rgba(7,17,28,.66) 39%,rgba(7,17,28,.08) 59%,transparent 77%),linear-gradient(0deg,#09141f,rgba(8,18,29,.42) 15%,transparent 34%),linear-gradient(180deg,#07111c3d,transparent 17%)}
+.feature{position:relative;min-height:clamp(548px,45.5vw,760px);display:flex;align-items:center;justify-content:space-between;padding:66px 0 83px}
+.copy{width:clamp(390px,34vw,490px)}
+.status{gap:13px;color:#e4e9ef;font-size:15px;line-height:22px;font-weight:600}
+.flag,.tag{font-size:12px;font-weight:800;letter-spacing:.145em;color:var(--mint);text-transform:uppercase;display:flex;align-items:center;gap:11px}
+.flag:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px #61e6c919}
+.status .flag{margin-left:5px}
+.status i{width:1px;height:15px;background:#fbfbfb52;margin-inline:5px}
+.platform{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.platform svg{width:18px;height:18px}
+h1{width:95%;margin:clamp(22px,2vw,31px) 0 11px -2.6%}
+h1 img{width:100%;filter:drop-shadow(0 10px 18px #0002)}
+.copy p{font-size:clamp(17px,1.42vw,21px);font-weight:500;line-height:1.55;color:#ecf2f8;max-width:24em;letter-spacing:-.012em;text-wrap:pretty;text-shadow:0 1px 8px #03102390}
+.actions{gap:clamp(20px,2vw,30px);margin-top:clamp(23px,2.35vw,37px);flex-wrap:wrap}
+.cta,.plain{font-weight:750;gap:10px;min-height:52px;font-size:16px;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+.cta{color:#141c25;background:var(--yellow);padding:0 25px;border-radius:40px;box-shadow:0 4px 15px #0002}
+.cta svg{width:20px;height:20px}
+.cta:hover{background:#ffdb7a;transform:translateY(-2px)}
+.cta:active,.round:active{transform:scale(.97)}
+.plain{color:#f5f9ff;font-size:15px}
+.plain svg{width:21px;height:21px}
+.views{position:absolute;bottom:8.4%;right:0;gap:10px;padding:6px 0}
+.tile{position:relative;width:clamp(70px,6.5vw,105px);border-radius:11px;overflow:hidden;box-shadow:0 3px 14px #04132042;background:#060b18}
+.tile img{aspect-ratio:1.57;width:100%;object-fit:cover;opacity:.7}
+.tile:after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid #ffffff47}
+.tile[aria-pressed=true]:after{border:3px solid #ffcf61}
+.tile[aria-pressed=true] img,.tile:hover img{opacity:1}
+.tile:hover img{transform:scale(1.06)}
+.tile:hover{transform:translateY(-3px)}
+.games{padding:clamp(40px,4.2vw,72px) 0 clamp(65px,7.8vw,118px)}
+h2{font-size:clamp(32px,3.05vw,50px);font-weight:800;letter-spacing:-.046em;line-height:1.12;text-wrap:balance}
+.section-top{gap:14px;margin-bottom:clamp(22px,2.25vw,34px)}
+.section-top:before{content:"";width:6px;height:30px;border-radius:6px;background:var(--mint);transform:skew(-11deg)}
+.catalog{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2vw,32px)}
+.game{display:flex;flex-direction:column;border:1px solid #deebff1c;background:linear-gradient(115deg,#0b3546 0%,#0f2735 64%,#102230 100%);isolation:isolate;position:relative;overflow:hidden;border-radius:24px;padding:clamp(24px,2.4vw,42px)}
+.game+.game{background:linear-gradient(115deg,#272445 0%,#1c213a 55%,#151f31 100%)}
+.game:before{content:"";position:absolute;z-index:-1;width:72%;aspect-ratio:1;left:-13%;top:-57%;background:radial-gradient(closest-side,#1d9f9e42,transparent)}
+.game+.game:before{background:radial-gradient(closest-side,#7653e150,transparent)}
+.game-top{gap:clamp(18px,1.7vw,28px)}
+.game img{border-radius:22%;width:clamp(84px,7.5vw,126px);box-shadow:0 10px 22px #0002;flex:none}
+.tag{font-size:11px;line-height:1.4;letter-spacing:.13em}
+.game+.game .tag{color:#c8b2ff}
+h3{font-size:clamp(23px,2.1vw,36px);letter-spacing:-.038em;line-height:1.15;margin-top:8px;font-weight:800}
+.game p,.about p{color:#cbdbe6;font-size:17px;font-weight:500;letter-spacing:-.01em;line-height:1.6;text-wrap:pretty}
+.game p{margin:23px 0;flex:1}
+.stores{gap:14px 24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+.inline{display:inline-flex;align-items:center;font-size:15px;font-weight:700;gap:8px;min-height:38px}
+.inline svg:last-child{height:16px;width:16px;color:#c4ccd8;margin-left:2px}
+.about{background:#0e212d;border-block:1px solid #b9e8ff14}
+.about .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:12%;align-items:center;padding-block:clamp(55px,6vw,96px)}
+.about h2{margin:17px 0 15px;letter-spacing:-.042em}
+.about p{max-width:31em}
+.help{display:flex;flex-direction:column}
+.help a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 0;border-bottom:1px solid var(--line);font-size:clamp(16px,1.42vw,21px);font-weight:650;letter-spacing:-.02em}
+.help a:first-child{border-top:1px solid var(--line)}
+.help a:hover{color:var(--mint)}
+.help svg{width:20px;height:20px;color:var(--mint)}
+.help a:hover svg{transform:translate(2px,-2px)}
+footer{background:var(--deep);font-size:13px;color:#b4c2cf;font-weight:550}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-block:35px}
+footer .row{gap:20px;flex-wrap:wrap}
+footer .brand{width:129px}
+footer a{line-height:2}
+dialog{background:#07111c;color:#fff;border:0;border-radius:18px;max-width:none;max-height:none;width:min(94vw,1440px,calc((100dvh - 92px) * 1.7778));padding:0;box-shadow:0 20px 70px #0008}
+dialog::backdrop{background:rgba(3,8,14,.93)}
+html:has(dialog[open]){overflow:hidden}
+dialog img{width:100%;aspect-ratio:16/9;object-fit:contain}
+.caption{font-size:15px;display:flex;align-items:center;gap:12px;min-height:70px;padding:10px 16px}
+.caption span{flex:1;font-weight:650}
+.round{background:#061322ba;width:44px;height:44px;display:grid;place-items:center;border:1px solid #f4fcff40;border-radius:50%;flex:none}
+.close{position:absolute;top:12px;right:12px}
+@media(min-width:1850px){.cover{width:75%}.hero:before{background:linear-gradient(90deg,#07111c 25%,#07111cb3 45%,transparent 68%),linear-gradient(0deg,#09141f,transparent 30%)}}
+@media(max-width:1090px){
+ :root{--measure:89%}
+ .top,.tools,nav{gap:20px}
+ .feature{padding-block:50px 92px;min-height:525px}
+ .copy{width:355px}.copy p{font-size:17px}.status{gap:9px}
+ .hero:before{background:linear-gradient(90deg,#07111c 21%,#07111ce8 32%,#07111caa 44%,transparent 69%),linear-gradient(0deg,#09141f,transparent 33%)}
+ .cover{width:79%}
+ .actions{gap:20px}.cta,.plain{font-size:14px;min-height:49px}.cta{padding-inline:20px}
+ .games{padding-top:36px}
+ .about .wrap{gap:7%}.game p,.about p{font-size:16px}
+ .game-top{gap:17px}.game img{width:76px}
+ .lang{gap:7px}
+}
+@media(max-width:870px){
+ .top{height:72px}
+ .brand{width:142px}
+ .tools{gap:15px}
+ nav{font-size:14px}
+ .contact{display:none}
+ .feature{min-height:490px}
+ .copy{width:333px}
+ .copy p{font-size:16px}
+ .hero:before{background:linear-gradient(90deg,#07111c 21%,#07111ce8 34%,#07111ca0 47%,transparent 74%),linear-gradient(0deg,#09141f,transparent 33%)}
+ .views{bottom:5%}
+ .tile{width:62px}
+ .game-top{gap:12px}
+ .game img{width:61px}
+ .game p{font-size:15px}
+ .stores{gap:18px}
+ .inline{font-size:14px;gap:6px}
+ .inline svg:last-child{display:none}
+ .game{padding:23px}
+ .game h3{font-size:21px}
+ footer .wrap{flex-direction:column;align-items:start;gap:20px}
+}
+@media(max-width:720px){
+ :root{--measure:89.5%}
+ .top{height:68px;gap:12px}
+ .brand{width:139px}
+ .lang{font-size:12px;gap:6px}
+ .lang svg{display:none}
+ .tools{margin-left:auto;gap:12px}
+ .lang button{min-width:26px}
+ .js .menu{display:grid;place-items:center;height:44px;width:38px}
+ .menu svg{width:25px;height:25px}
+ .js nav{display:none}
+ nav{position:absolute;top:100%;left:0;width:100%;padding:8px 5.25% 23px;background:var(--ink);border-bottom:1px solid var(--line)}
+ nav.expanded{display:flex;flex-direction:column;gap:0;align-items:stretch}
+ nav a{border-top:1px solid var(--line);padding:4px 0}
+ .cover{position:relative;width:100%;height:auto;aspect-ratio:1.5;max-height:365px}
+ .cover img{object-position:center 46%}
+ .hero:before{background:linear-gradient(0deg,#09141f,transparent 55%);top:auto;height:60%}
+ .hero{background:var(--ink)}
+ .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#09141f 0%,rgba(9,20,31,.53) 19%,transparent 52%)}
+ .feature{min-height:0;display:block;margin-top:clamp(-64px,-14vw,-42px);padding:0 0 8px}
+ .copy{display:flex;flex-direction:column;align-items:center;width:100%;text-align:center}
+ .copy p{font-size:16px;line-height:1.48;max-width:390px;text-wrap:balance}
+ .status{margin:5px 0 16px;justify-content:center;font-size:13px;gap:10px}
+ .status i{margin:0 3px}
+ .flag{font-size:11px}
+ .platform{font-size:13px}
+ .platform svg{width:16px;height:16px}
+ h1{order:-1;width:min(67vw,300px);margin:0 auto 7px}
+ .actions{margin-top:21px;gap:24px;justify-content:center}
+ .cta{padding:0 19px;min-height:48px}
+ .views{position:relative;justify-content:center;gap:8px;margin:18px 0 0}
+ .tile{width:min(19.8%,75px);border-radius:8px}
+ .tile img{aspect-ratio:1.38}
+ .tile[aria-pressed=true]:after{border-width:2px}
+ .catalog{grid-template-columns:1fr}
+ .games{padding-block:38px 46px}
+ .section-top{margin-bottom:22px;gap:12px}
+ .section-top:before{height:25px;width:5px}
+ h2{font-size:30px}
+ .game{padding:24px;border-radius:20px}
+ .game-top{gap:18px}
+ .game img{width:70px}
+ .game h3{font-size:23px}
+ .game p{margin:17px 0}
+ .stores{padding-top:10px;gap:23px}
+ .inline{min-height:44px}
+ .about .wrap{display:block;padding-block:46px}
+ .help{margin-top:26px}
+ .about p{font-size:16px}
+ footer .row{gap:10px 14px}
+ footer .wrap{padding-block:26px}
+ .caption{font-size:14px;padding:9px 12px;gap:9px}
+ dialog{border-radius:12px}
+ .close{right:8px;top:8px}
+ html:not(.js) nav{display:none}
+}
+@media(max-width:380px){
+ .brand{width:121px}.tools{gap:6px}.actions{gap:15px}.cta,.plain{font-size:13px;gap:7px}.cta{padding:0 14px}
+ .game{padding:18px}.game h3{font-size:20px}.game img{width:59px}
+ .game-top{gap:12px}.tag{font-size:10px}.status{gap:8px}.stores{gap:15px}
+ .copy p{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+.back{transform:rotate(180deg)}@media(min-width:721px){.mobile-contact{display:none}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="display:none" aria-hidden="true">
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8c0-1.5 1.5-2.3 2.8-1.5l11 7.1a1.88 1.88 0 0 1 0 3.2l-11 7.1c-1.3.8-2.8 0-2.8-1.5Z"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M5.5 18.5l13-13m-11 0h11v11"/></symbol>
+<symbol id="apple" viewBox="0 0 24 24"><path d="M17.2 12.5c0-3 2.5-4.5 2.7-4.6-1.5-2.1-3.7-2.4-4.5-2.4-1.9-.2-3.6 1.1-4.5 1.1S8.5 5.5 7 5.6C5 5.6 3.2 6.8 2.2 8.5c-2 3.6-.5 8.9 1.5 11.7.9 1.4 2.1 2.9 3.5 2.8 1.4 0 1.9-.9 3.7-.9s2.3.9 3.8.9c1.6 0 2.5-1.4 3.5-2.8a12 12 0 0 0 1.6-3.4 5.3 5.3 0 0 1-2.6-4.3ZM14.4 3.7c.8-1 1.3-2.2 1.2-3.5a5.3 5.3 0 0 0-3.5 1.7 4.9 4.9 0 0 0-1.2 3.4 4.4 4.4 0 0 0 3.5-1.6Z" transform="translate(1 0)"/></symbol>
+<symbol id="android" viewBox="0 0 24 24"><path d="M17.7 8.9 19.8 5a.55.55 0 0 0-1-.5l-2.1 3.9a12 12 0 0 0-9.4 0L5.2 4.5a.55.55 0 0 0-1 .5l2.1 3.9A11.6 11.6 0 0 0 .4 18.7h23.2a11.6 11.6 0 0 0-5.9-9.8ZM6.6 15.4a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Zm10.8 0a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Z" fill-rule="evenodd"/></symbol>
+<symbol id="gplay" viewBox="0 0 24 24"><path d="M3 2.7 12.2 12 3 21.3a3 3 0 0 1-.3-1.5V4.2A3 3 0 0 1 3 2.7ZM4.3 1.8l12 6.9-3 2.4Zm0 20.4 9-9.3 3 2.5ZM17.5 9.3l3.2 1.8c.7.5.7 1.3 0 1.8l-3.2 1.8-3.1-2.7Z"/></symbol>
+<symbol id="gallery" viewBox="0 0 24 24"><rect x="5.5" y="3" width="16.5" height="15" rx="2.5"/><path d="M2 7v12a2.4 2.4 0 0 0 2.4 2.4H18M6 16l4.3-4.1c.9-.8 1.5-.3 2.1.2l1.4 1.3 3.5-3.4c.8-.8 1.3-.8 2 0l2.5 2.4"/><circle cx="10.3" cy="7.6" r="1.1"/></symbol>
+<symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><ellipse cx="12" cy="12" rx="4.4" ry="9.7"/><path d="M2.4 12h19.2"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+</svg>
+<a href="#main" class="skip"><span lang="tr">İçeriğe geç</span><span lang="en">Skip to content</span></a>
+<header id="top">
+ <div class="top wrap row">
+  <a href="#top"><img class="brand" width="960" height="276" src="kg-studio.svg" alt="Kervan Games"></a>
+  <nav id="links" class="row" aria-label="Ana menü" data-en="Main navigation">
+   <a href="#games"><span lang="tr">Oyunlar</span><span lang="en">Games</span></a>
+   <a href="#studio"><span lang="tr">Stüdyo</span><span lang="en">Studio</span></a>
+   <a href="printer-master-support.html#tr" data-locale><span lang="tr">Destek</span><span lang="en">Support</span></a>
+   <a href="#contact" class="mobile-contact"><span lang="tr">İletişim</span><span lang="en">Contact</span></a>
+  </nav>
+  <div class="tools row">
+   <div class="lang row requires-js" role="group" aria-label="Dil" data-en="Language">
+    <svg aria-hidden="true" class=""><use href="#world"/></svg><button data-lang="tr" aria-pressed="true" aria-label="Türkçe">TR</button><i></i><button data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+   </div>
+   <a href="#contact" class="contact row"><span lang="tr">İletişim</span><span lang="en">Contact</span> <svg aria-hidden="true" class=""><use href="#go"/></svg></a>
+   <button class="requires-js menu" aria-label="Menü" data-en="Menu" aria-controls="links" aria-expanded="false"><svg aria-hidden="true" class=""><use href="#bars"/></svg></button>
+  </div>
+ </div>
+</header>
+<main id="main">
+ <section id="games" class="hero" aria-labelledby="pm">
+  <div class="cover"><img width="1920" height="1080" src="kg-workshop.webp" fetchpriority="high" alt="Printer Master"></div>
+  <div class="feature wrap">
+   <div class="copy">
+    <div class="status row"><span class="flag"><span lang="tr">Yakında</span><span lang="en">Coming soon</span></span><i></i><span class="platform"><svg aria-hidden="true" class="solid"><use href="#apple"/></svg> iOS</span><span class="platform"><svg aria-hidden="true" class="solid"><use href="#android"/></svg> Android</span></div>
+    <h1 id="pm"><img width="1040" height="468" src="kg-printer-master.webp" alt="Printer Master"></h1>
+    <p><span lang="tr">Tek bir 3D yazıcıyla başla. Siparişleri yetiştir, elektrik devrelerini kur ve atölyeni kendi kendine çalışan bir fabrikaya dönüştür.</span><span lang="en">Start with one 3D printer. Fill orders, wire up your machines and turn a small workshop into a fully automated factory.</span></p>
+    <div class="actions row">
+     <a class="cta row" href="https://www.youtube.com/watch?v=Jn7i540yStw" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="solid"><use href="#play"/></svg><span lang="tr">Fragmanı izle</span><span lang="en">Watch trailer</span></a>
+     <a class="plain row" id="open" href="kg-workshop.webp"><svg aria-hidden="true" class=""><use href="#gallery"/></svg><span lang="tr">Oyun içi görseller</span><span lang="en">Screenshots</span></a>
+    </div>
+   </div>
+   <div role="group" class="views row requires-js" aria-label="Oyun içi görseller" data-en="Screenshots">
+   <button class="tile" aria-label="İlk atölye" data-en="The workshop" aria-pressed="true"><img alt="" width="1920" height="1080" src="kg-workshop.webp" fetchpriority="low"></button>
+   <button class="tile" aria-label="Baskı aşaması" data-en="Printing in progress" aria-pressed="false"><img alt="" width="1920" height="1080" src="kg-detail.webp" fetchpriority="low"></button>
+   <button class="tile" aria-label="Elektrik panosu" data-en="Power circuits" aria-pressed="false"><img alt="" width="1920" height="1080" src="kg-power.webp" fetchpriority="low"></button>
+   <button class="tile" aria-label="Sevkiyat" data-en="Shipping orders" aria-pressed="false"><img alt="" width="1920" height="1080" src="kg-shipping.webp" fetchpriority="low"></button>
+   <button class="tile" aria-label="Gece vardiyası" data-en="Night shift" aria-pressed="false"><img alt="" width="1920" height="1080" src="kg-factory.webp" fetchpriority="low"></button>
+   </div>
+  </div>
+ </section>
+ <section class="wrap games" id="more" aria-labelledby="catalog">
+  <div class="section-top row"><h2 id="catalog"><span lang="tr">Diğer oyunlarımız</span><span lang="en">More games</span></h2></div>
+  <div class="catalog">
+   <article class="game">
+     <div class="game-top row"><img src="kg-pangdom.jpg" alt="" width="512" height="512"><div><span class="tag"><span lang="tr">Aksiyon · 1–2 oyuncu</span><span lang="en">Action · 1–2 players</span></span><h3>Pangdom</h3></div></div>
+     <p><span lang="tr">Avcını seç, zıplayan topları parçala. Tek başına oyna ya da bir arkadaşınla aynı arenaya gir.</span><span lang="en">Choose your hunter and split the bouncing blobs. Take on the arena solo or team up with a friend online.</span></p>
+     <div class="stores row">
+      <a class="inline" href="https://apps.apple.com/tr/app/pangdom/id6816424462?uo=4" target="_blank" rel="noopener noreferrer" aria-label="Pangdom · App Store"><svg aria-hidden="true" class="solid"><use href="#apple"/></svg>App Store <svg aria-hidden="true" class=""><use href="#go"/></svg></a>
+      
+     </div>
+    </article>
+    <article class="game">
+     <div class="game-top row"><img src="kg-orbiter.jpg" alt="" width="512" height="512"><div><span class="tag"><span lang="tr">Arcade · Tek oyuncu</span><span lang="en">Arcade · Single player</span></span><h3>Orbiter: Ring Rush</h3></div></div>
+     <p><span lang="tr">Dokunarak yörüngeni tersine çevir. Halkalar kapanmadan aradaki boşluktan geç ve serini koru.</span><span lang="en">Tap to reverse your orbit. Slip through each gap before the rings close in and keep your combo going.</span></p>
+     <div class="stores row">
+      <a class="inline" href="https://apps.apple.com/tr/app/orbiter-ring-rush/id6793952591?uo=4" target="_blank" rel="noopener noreferrer" aria-label="Orbiter: Ring Rush · App Store"><svg aria-hidden="true" class="solid"><use href="#apple"/></svg>App Store <svg aria-hidden="true" class=""><use href="#go"/></svg></a>
+      <a class="inline" href="https://play.google.com/store/apps/details?id=com.kervan.orbiter" target="_blank" rel="noopener noreferrer" aria-label="Orbiter · Google Play"><svg aria-hidden="true" class="solid"><use href="#gplay"/></svg>Google Play <svg aria-hidden="true" class=""><use href="#go"/></svg></a>
+     </div>
+    </article>
+  </div>
+ </section>
+ <section class="about" id="studio" aria-labelledby="about-title">
+  <div class="wrap">
+   <div>
+    <div class="tag"><span lang="tr">Bağımsız oyun stüdyosu · İstanbul</span><span lang="en">Independent game studio · Istanbul</span></div>
+    <h2 id="about-title">Kervan Games</h2>
+    <p><span lang="tr">Oyunlarımızın fikirleri bazen atölyede doğuyor. Printer Master, sabah kalkıp gece kaç sipariş geldiğine bakmanın heyecanıyla başladı.</span><span lang="en">Sometimes our games start in the workshop. Printer Master grew out of the thrill of checking how many orders came in overnight.</span></p>
+   </div>
+   <div class="help" id="contact">
+    <a href="mailto:kervangames@outlook.com">kervangames@outlook.com <svg aria-hidden="true" class=""><use href="#go"/></svg></a>
+    <a href="printer-master-support.html#tr" data-locale><span lang="tr">Printer Master desteği</span><span lang="en">Printer Master support</span> <svg aria-hidden="true" class=""><use href="#go"/></svg></a>
+    <a href="https://www.youtube.com/watch?v=Jn7i540yStw" target="_blank" rel="noopener noreferrer"><span lang="tr">Resmî fragman · YouTube</span><span lang="en">Official trailer · YouTube</span> <svg aria-hidden="true" class=""><use href="#go"/></svg></a>
+   </div>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">
+ <div class="row"><a href="#top"><img class="brand" width="960" height="276" src="kg-studio.svg" alt="Kervan Games"></a><span>© 2026 Kervan Games</span></div>
+ <div class="row">
+  <a data-locale href="printer-master-privacy.html#tr"><span lang="tr">Gizlilik · Printer Master</span><span lang="en">Privacy · Printer Master</span></a>
+  <a href="privacy.html"><span lang="tr">Gizlilik · Orbiter ve Pangdom</span><span lang="en">Privacy · Orbiter &amp; Pangdom</span></a>
+ </div>
+</div></footer>
+<dialog aria-labelledby="caption">
+ <button class="close round" aria-label="Kapat" data-en="Close" autofocus><svg aria-hidden="true" class=""><use href="#cross"/></svg></button>
+ <img width="1920" height="1080" src="kg-workshop.webp" alt="">
+ <div class="caption">
+  <span id="caption" aria-live="polite"></span>
+  <button class="round prev" aria-label="Önceki" data-en="Previous"><svg aria-hidden="true" class="back"><use href="#right"/></svg></button>
+  <button class="round next" aria-label="Sonraki" data-en="Next"><svg aria-hidden="true" class=""><use href="#right"/></svg></button>
+ </div>
+</dialog>
+<script>
+(()=>{
+ const $=selector=>document.querySelector(selector), all=selector=>Array.from(document.querySelectorAll(selector));
+ const root=document.documentElement, nav=$('#links'), menu=$('.menu'), box=$('dialog'), shots=all('.tile');
+ const langNodes=all('[data-en]');
+ langNodes.forEach(el=>el.dataset.tr=el.getAttribute('aria-label'));
+ let active=0;
+ function choose(index){
+   active=(index+shots.length)%shots.length;
+   const current=shots[active],url=current.querySelector('img').src, caption=current.getAttribute('aria-label');
+   shots.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===active)));
+   for(const el of [$('.cover img'),$('dialog img')]){
+     if(el.src!==url) el.src=url;
+     el.alt=caption;
+   }
+   $('#caption').textContent=caption+' · '+(active+1)+' / '+shots.length;
+   $('#open').href=url;
+ }
+ function translate(lang){
+   root.lang=lang;
+   all('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.lang===lang)));
+   langNodes.forEach(el=>el.setAttribute('aria-label',el.dataset[lang]));
+   all('[data-locale]').forEach(el=>el.hash=lang);
+   choose(active);
+ }
+ translate(root.lang);
+ all('[data-lang]').forEach(el=>el.addEventListener('click',()=>{
+   const lang=el.dataset.lang;
+   translate(lang);
+   try{localStorage.setItem('kg-lang',lang)}catch(e){}
+   if(new URLSearchParams(location.search).has('lang')){
+     const u=new URL(location.href);u.searchParams.delete('lang');try{history.replaceState(null,'',u)}catch(e){}
+   }
+ }));
+ function toggle(open){
+   menu.setAttribute('aria-expanded',String(open));
+   nav.classList.toggle('expanded',open);
+   menu.querySelector('use').setAttribute('href',open?'#cross':'#bars');
+ }
+ menu.addEventListener('click',()=>toggle(!nav.classList.contains('expanded')));
+ document.addEventListener('click',e=>{if(!menu.contains(e.target)) toggle(false)});
+ document.addEventListener('focusin',e=>{if(!e.target.closest('header')) toggle(false)});
+ matchMedia('(max-width:720px)').addEventListener?.('change',()=>toggle(false));
+ function openGallery(){
+   if(typeof box.showModal==='function'){box.showModal();return true}
+   return false;
+ }
+ shots.forEach((btn,i)=>btn.addEventListener('click',()=>{
+   if(i===active) openGallery(); else choose(i);
+ }));
+ $('#open').addEventListener('click',e=>{if(openGallery()) e.preventDefault()});
+ $('.close').addEventListener('click',()=>box.close());
+ $('.prev').addEventListener('click',()=>choose(active-1));
+ $('.next').addEventListener('click',()=>choose(active+1));
+ box.addEventListener('click',e=>{if(e.target===box) box.close()});
+ document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&nav.classList.contains('expanded')){toggle(false);menu.focus()}
+   if(!(box.open||e.target.closest?.('.views')))return;
+   const delta=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+   if(delta){e.preventDefault();choose(active+delta); if(!box.open) shots[active].focus()}
+ });
+ let start=null;
+ box.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+ box.addEventListener('touchend',e=>{
+   if(!start||e.changedTouches.length!==1) return;
+   const final=e.changedTouches[0],dx=final.clientX-start.clientX,dy=final.clientY-start.clientY;
+   if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)choose(active+(dx>0?-1:1));
+   start=null;
+ },{passive:true});
+})();
+</script>
+</body>
+</html>
+
