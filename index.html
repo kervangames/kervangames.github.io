@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#172542">
 <meta name="color-scheme" content="light">
 <title>Kervan Games — Printer Master, Pangdom, Orbiter</title>
-<meta name="description" content="Kervan Games, İstanbul'dan bağımsız bir oyun stüdyosu. Printer Master'ın fragmanını izle, Pangdom ve Orbiter: Ring Rush'ı keşfet.">
+<meta name="description" content="Kervan Games, İstanbul'dan bağımsız bir oyun stüdyosu. Printer Master'da 3D baskı atölyeni 10 oyun günü boyunca ücretsiz yönet. Tarayıcında hemen oyna.">
 <link rel="canonical" href="https://kervangames.net/">
 <link rel="icon" type="image/svg+xml" href="kg-mark.svg">
 <link rel="preload" as="image" href="kg-printer-master.webp">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kervangames.net/">
 <meta property="og:title" content="Kervan Games — Printer Master">
-<meta property="og:description" content="Build your 3D printing workshop in Printer Master. Watch the official trailer and discover our games.">
+<meta property="og:description" content="Play Printer Master free in your browser. One 3D printer, one hand pump and ten in-game days to turn a profit. No sign-up or download.">
 <meta property="og:image" content="https://kervangames.net/kg-share.jpg">
 <meta property="og:image:alt" content="Printer Master — Kervan Games">
 <meta name="twitter:card" content="summary_large_image">
@@ -61,6 +61,16 @@ dialog img{width:100%;aspect-ratio:16/9;object-fit:contain}
 .feature{display:block;padding-block:16px 30px}.art{transform:none;border-width:3px;border-radius:18px;box-shadow:0 4px var(--navy);aspect-ratio:1.82}.art .world{height:106%;width:100%;left:18%;top:0}.art h1{width:49%;left:1%;top:21%}.status{margin-top:24px;gap:12px;font-size:13px}.pitch{font-size:clamp(32px,7.8vw,45px);margin:11px 0 12px;max-width:18ch}.copy p{font-size:16px;line-height:1.45}.actions{margin:18px 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.cta{padding:9px 5px;gap:6px;font-size:15px;min-height:48px;border-radius:11px}.shots{padding-top:13px;margin-top:13px}.views{gap:6px}.tile{border-radius:7px}.tile[aria-pressed=true]{outline-width:2px;outline-offset:1px}.plain{font-size:15px}.countline{min-height:23px}.countline .stock{font-size:13px}.games{padding:30px 0 42px}.catalog{grid-template-columns:1fr;gap:26px}.game .strip{width:86px;top:-18px}.game-top{padding:19px;gap:16px}.game img{width:74px}.game h3{font-size:25px}.game p{font-size:16px}.section-top{gap:10px;margin-bottom:21px}.section-top:before{width:24px;height:22px}.game-top .tag{font-size:10px}.inline{font-size:14px;padding:7px 12px}.about .wrap,footer .wrap{display:block}.about{padding:33px 0 23px}.about h2{margin-top:9px}.about p{font-size:16px}.help{margin-top:19px;border-top:2px dashed #be863e}.help a{font-size:16px;min-height:54px}h2{font-size:clamp(29px,6.7vw,39px)}footer .row{justify-content:space-between;gap:4px 12px;font-size:12px}footer .row:last-child{margin-top:15px;justify-content:flex-start}footer .brand{width:104px}footer .wrap{padding-block:20px 11px}.caption{min-height:60px;padding:10px;gap:7px;font-size:13px}.close{top:7px;right:7px}dialog{border-radius:11px}}
 @media(max-width:395px){.game .strip{width:54px;top:-24px}.game-top img{width:62px}.game h3{font-size:22px}.pitch{font-size:31px}.inline,.cta{font-size:13.5px;letter-spacing:-.03em}.game-top{gap:13px}.game p,.copy p{font-size:15px}.stores{padding:0 14px 23px}.inline{gap:6px;padding:7px 9px}.lang button{width:36px}.top{gap:5px}.tools{gap:5px}.status{font-size:12px}.flag{font-size:11px}.section-top{gap:8px}}
 @media(max-width:354px){.brand{width:109px}.cta{font-size:13px;border-width:2px;padding:7px 3px}.inline{font-size:13px}.game-top{padding-inline:15px}.game .strip{width:40px;top:-31px}.game h3{font-size:20px}.game-top .tag{font-size:9px}.game-top img{width:56px}.pitch{font-size:29px}.section-top h2{font-size:26px}.copy p{font-size:14.5px}.tile{min-height:42px}.about .tag{font-size:10px}.help a{font-size:15px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+ .actions .launch{flex:1 0 auto;min-height:54px;font-size:clamp(16px,1.45vw,20px)}
+ .actions .trailer{min-height:54px;background:#fff9ea}
+ .countline{display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap}
+ .countline .join{min-height:39px;display:inline-flex;align-items:center;color:#115951;text-decoration:underline;text-underline-offset:4px;font-size:15px;font-weight:850}
+ .countline .stock{font-size:14px}
+ .countline .stock .device{display:none}
+ .countline .stock svg{width:21px;height:20px}
+ .shots{margin-top:11px}
+ @media(max-width:720px){.actions{grid-template-columns:1.23fr 1fr;margin:15px 0 9px}.actions .cta{min-height:50px}.status{font-size:14px}.countline{gap:1px 14px}.copy .status .flag{font-size:12px;letter-spacing:.06em}}
+ @media(max-width:390px){.actions .launch{font-size:15px}.countline .join,.countline .stock{font-size:14px}.actions .trailer svg{display:none}.status{gap:8px}.status .platform svg{display:none}}
 </style>
 </head>
 <body>
@@ -131,14 +141,14 @@ dialog img{width:100%;aspect-ratio:16/9;object-fit:contain}
 <use href="#box" transform="translate(475 490) scale(1.12)"/><use href="#spark" x="236" y="333"/><use href="#spark" x="389" y="310"/><use href="#spark" x="531" y="111"/><use href="#spark" x="92" y="305"/>
 </g></svg><h1 id="pm"><img width="1040" height="468" src="kg-printer-master.webp" alt="Printer Master"></h1></div>
    <div class="copy">
-    <div class="status row"><span class="flag"><span lang="tr">Yakında</span><span lang="en">Coming soon</span></span><i></i><span class="platform"><svg aria-hidden="true" class="solid"><use href="#apple"/></svg> iOS</span><span class="platform"><svg aria-hidden="true" class="solid"><use href="#android"/></svg> Android</span></div>
+    <div class="status row"><span class="flag"><span lang="tr">10 oyun günü ücretsiz</span><span lang="en">10 free in-game days</span></span><i></i><span class="platform"><svg aria-hidden="true"><use href="#world"/></svg><span lang="tr">Tarayıcıda</span><span lang="en">In your browser</span></span></div>
     <h2 class="pitch"><span lang="tr">Kendi baskı atölyeni kur.</span><span lang="en">Build your 3D printing workshop.</span></h2>
-    <p><span lang="tr">Tek bir 3D yazıcıyla başla. Siparişleri yetiştir, devreleri bağla ve atölyeni sen uyurken bile çalışan bir fabrikaya dönüştür.</span><span lang="en">Start with one printer. Fill orders, wire up your machines and build a factory that keeps running while you sleep.</span></p>
+    <p><span lang="tr">İlk dişliyi bas, kargoya ver ve kazancını yatır. İkinci yazıcıyı mı alırsın, yoksa el pompasına motor mu takarsın?</span><span lang="en">Print a gear, ship it and spend your first earnings. Buy a second printer or put a motor on the hand pump?</span></p>
     <div class="actions row">
-     <a class="cta row join" href="/test/"><svg aria-hidden="true"><use href="#go"/></svg><span lang="tr">Teste katıl</span><span lang="en">Join the test</span></a>
+     <a class="cta row launch" href="/play.html"><svg aria-hidden="true" class="solid"><use href="#play"/></svg><span lang="tr">Ücretsiz oyna</span><span lang="en">Play free now</span></a>
      <a class="cta row trailer" href="https://www.youtube.com/watch?v=Jn7i540yStw" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="solid"><use href="#play"/></svg><span lang="tr">Fragmanı izle</span><span lang="en">Watch trailer</span></a>
     </div>
-    <div class="countline"><span class="stock" aria-live="polite" hidden><span class="device">Android</span><svg viewBox="0 0 28 22" aria-hidden="true"><path d="M2 2h24v6c-4 0-4 6 0 6v6H2v-6c4 0 4-6 0-6Z" fill="#ffca56" stroke="#172542" stroke-width="2.1" stroke-linejoin="round"/><path d="M17 4v14" stroke="#172542" stroke-width="2" stroke-dasharray="3 2"/></svg><span lang="tr">Kalan kod</span><span lang="en">Codes left</span><b></b></span></div>
+    <div class="countline"><a class="join" href="/test/"><span lang="tr">Mobil teste katıl</span><span lang="en">Join the mobile test</span></a><span class="stock" aria-live="polite" hidden><span class="device">Google Play</span><svg viewBox="0 0 28 22" aria-hidden="true"><path d="M2 2h24v6c-4 0-4 6 0 6v6H2v-6c4 0 4-6 0-6Z" fill="#5cdca5" stroke="#172542" stroke-width="2.1" stroke-linejoin="round"/><path d="M17 4v14" stroke="#172542" stroke-width="2" stroke-dasharray="3 2"/></svg><span lang="tr">Kalan kod</span><span lang="en">Codes left</span><b></b></span></div>
     <div class="shots">
      <a class="plain row" id="open" href="kg-workshop.webp"><svg aria-hidden="true" class=""><use href="#gallery"/></svg><span lang="tr">Oyun içi görseller</span><span lang="en">Screenshots</span></a>
    <div role="group" class="views row requires-js" aria-label="Oyun içi görseller" data-en="Screenshots">
@@ -223,6 +233,7 @@ dialog img{width:100%;aspect-ratio:16/9;object-fit:contain}
  function translate(lang){
    root.lang=lang;
    $('.join').href='/test/?lang='+lang;
+   $('.launch').href='/play.html?lang='+lang;
    all('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.lang===lang)));
    langNodes.forEach(el=>el.setAttribute('aria-label',el.dataset[lang]));
    all('[data-locale]').forEach(el=>el.hash=lang);
