@@ -71,6 +71,20 @@ dialog img{width:100%;aspect-ratio:16/9;object-fit:contain}
  .shots{margin-top:11px}
  @media(max-width:720px){.actions{grid-template-columns:1.23fr 1fr;margin:15px 0 9px}.actions .cta{min-height:50px}.status{font-size:14px}.countline{gap:1px 14px}.copy .status .flag{font-size:12px;letter-spacing:.06em}}
  @media(max-width:390px){.actions .launch{font-size:15px}.countline .join,.countline .stock{font-size:14px}.actions .trailer svg{display:none}.status{gap:8px}.status .platform svg{display:none}}
+ .countline{display:grid;grid-template-columns:1fr 1.16fr;gap:10px;margin:14px 0 13px}
+ .countline a.storeLink{display:flex;align-items:center;justify-content:center;gap:9px;min-height:57px;border:2px solid #172542;border-radius:12px;background:#172542;color:#fff9eb;font-size:16px;line-height:1.12;font-weight:850;text-decoration:none;letter-spacing:-.02em;padding:8px 5px;box-shadow:0 2px #172542}
+ .countline a.join{background:#d0f8df;color:#10372e}
+ .countline a.storeLink:hover{filter:brightness(1.1);transform:translateY(-1px)}
+ .storeLink>svg{width:21px;height:23px;fill:currentColor;stroke:none;flex-shrink:0}
+ .storeLink small{display:block;font-size:12px;letter-spacing:0;margin-top:3px;font-weight:660}
+ .countline .stock{display:flex;align-items:center;gap:3px;border-left:1px solid #63b697;padding-left:7px;color:#0b4836}
+ .countline .stock.low b{color:#962d16}
+ .countline .stock svg{width:19px;height:16px}
+ .countline .stock b{font-size:14px}
+ .codeCaption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+ @media(max-width:1030px){.countline{gap:7px}.countline a.storeLink{font-size:15px;gap:6px}.storeLink small{font-size:11.5px}.countline .stock{padding-left:4px}.storeLink>svg{width:17px;height:20px}}
+ @media(max-width:388px){.countline a.storeLink{font-size:14px;gap:5px}.countline .stock svg{display:none}.storeLink small{font-size:11px}}
+ @media(max-width:340px){.countline .storeLink>svg{display:none}}
 </style>
 </head>
 <body>
@@ -148,7 +162,7 @@ dialog img{width:100%;aspect-ratio:16/9;object-fit:contain}
      <a class="cta row launch" href="/play.html"><svg aria-hidden="true" class="solid"><use href="#play"/></svg><span lang="tr">Ücretsiz oyna</span><span lang="en">Play free now</span></a>
      <a class="cta row trailer" href="https://www.youtube.com/watch?v=Jn7i540yStw" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="solid"><use href="#play"/></svg><span lang="tr">Fragmanı izle</span><span lang="en">Watch trailer</span></a>
     </div>
-    <div class="countline"><a class="join" href="/test/"><span lang="tr">Mobil teste katıl</span><span lang="en">Join the mobile test</span></a><span class="stock" aria-live="polite" hidden><span class="device">Google Play</span><svg viewBox="0 0 28 22" aria-hidden="true"><path d="M2 2h24v6c-4 0-4 6 0 6v6H2v-6c4 0 4-6 0-6Z" fill="#5cdca5" stroke="#172542" stroke-width="2.1" stroke-linejoin="round"/><path d="M17 4v14" stroke="#172542" stroke-width="2" stroke-dasharray="3 2"/></svg><span lang="tr">Kalan kod</span><span lang="en">Codes left</span><b></b></span></div>
+    <div class="countline"><a class="storeLink iosStore" href="https://apps.apple.com/app/id6851371402" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="solid"><use href="#apple"/></svg><span>App Store<small lang="tr">Ücretli tam sürüm</small><small lang="en">Paid full game</small></span></a><a class="join storeLink" href="/test/#android"><svg aria-hidden="true" class="solid"><use href="#gplay"/></svg><span>Google Play<small><span lang="tr">Ücretsiz test</span><span lang="en">Free playtest</span></small></span><span class="stock" aria-live="polite" hidden><svg viewBox="0 0 28 22" aria-hidden="true"><path d="M2 2h24v6c-4 0-4 6 0 6v6H2v-6c4 0 4-6 0-6Z" fill="#5cdca5" stroke="#172542" stroke-width="2.1" stroke-linejoin="round"/><path d="M17 4v14" stroke="#172542" stroke-width="2" stroke-dasharray="3 2"/></svg><span class="codeCaption" lang="tr">Kalan kod</span><span class="codeCaption" lang="en">Codes left</span><b></b></span></a></div>
     <div class="shots">
      <a class="plain row" id="open" href="kg-workshop.webp"><svg aria-hidden="true" class=""><use href="#gallery"/></svg><span lang="tr">Oyun içi görseller</span><span lang="en">Screenshots</span></a>
    <div role="group" class="views row requires-js" aria-label="Oyun içi görseller" data-en="Screenshots">
@@ -232,7 +246,8 @@ dialog img{width:100%;aspect-ratio:16/9;object-fit:contain}
  }
  function translate(lang){
    root.lang=lang;
-   $('.join').href='/test/?lang='+lang;
+   $('.join').href='/test/?lang='+lang+'#android';
+   $('.iosStore').href=lang==='tr'?'https://apps.apple.com/tr/app/printer-master/id6851371402':'https://apps.apple.com/app/id6851371402';
    $('.launch').href='/play.html?lang='+lang;
    all('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.lang===lang)));
    langNodes.forEach(el=>el.setAttribute('aria-label',el.dataset[lang]));
