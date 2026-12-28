@@ -70,7 +70,7 @@ html:has(.coach[open]){overflow:hidden}
 .coachContent{padding-block:clamp(14px,2.5vh,26px);text-align:center;flex:none}
 .coachContent h2{font:900 clamp(24px,4.8vw,36px)/1.1 ui-rounded,'Avenir Next','Trebuchet MS',system-ui,sans-serif;letter-spacing:-.036em;margin:0;color:#162542}
 .coachContent p{font-size:clamp(15px,2.8vw,18px);font-weight:550;line-height:1.4;max-width:510px;margin:10px auto 0;color:#33445c;padding:0;text-wrap:pretty}
-.coachContent b{color:#10274a;font-weight:900}
+.coachContent b{hyphens:none;color:#10274a;font-weight:900}
 .coachContent .coachHint{font-size:clamp(14px,2.4vw,16px);font-weight:650;color:#465369;margin-top:17px}
 .coachFrame{position:relative;isolation:isolate;margin:20px auto 0;width:100%;overflow:hidden;border:3px solid #172542;border-radius:18px;background:white;box-shadow:0 5px 0 #172542;pointer-events:none;user-select:none;text-align:left}
 .coachFrame img{display:block;width:100%;height:auto}
@@ -80,17 +80,20 @@ html:has(.coach[open]){overflow:hidden}
 .groupShot img{position:absolute;inset:0}
 .coachFrame .guideArrows{filter:drop-shadow(0 2px 0 rgba(115,27,9,.45))}
 .playShot{width:min(100%,max(262px,calc(100dvh - 380px)),394px);background:#f8f9fa}
-.playShotIntro{aspect-ratio:394 / 184;overflow:hidden}
-.playShotGap{display:flex;align-items:center;justify-content:center;gap:5px;margin:0 2.55%;padding:12px 4px 15px;border-top:2px dashed #c3cddd;font-size:15px;font-weight:850;color:#385174;background:white;line-height:1.15}
+.playShotIntro{aspect-ratio:394 / 168;overflow:hidden}
+.playShotGap{display:flex;align-items:center;justify-content:center;gap:5px;margin:0 2.55%;padding:13px 4px 18px;border-top:2px dashed #c3cddd;font-size:15px;font-weight:850;color:#385174;background:white;line-height:1.15}
 .playShotGap span:last-child{font-size:23px;line-height:1;color:#1656ac}
-.playShotBottom{position:relative}
+.playShotBottom{position:relative;aspect-ratio:394 / 71}
+.playShotBottom img{position:absolute;top:0;left:0}
+.playShotBottom .guideArrows{height:auto;aspect-ratio:394 / 137;bottom:auto}
 .formShot{max-width:425px;background:#eeecfc;padding:clamp(16px,4vw,24px);font-family:system-ui,sans-serif}
 .formDemo{border:1px solid #d6d6df;border-radius:10px;background:white;border-top:8px solid #6941be;padding:17px 14px 23px;color:#252431;font-size:16px}
 .formDemo em{font-style:normal;color:#bf2516}
-.formLine{position:relative;display:flex;gap:12px;align-items:center;margin-top:22px;min-height:42px;font-size:14px;line-height:1.35;padding-right:4px}
+.formLine{position:relative;display:flex;gap:12px;align-items:center;margin-top:37px;min-height:42px;font-size:14px;line-height:1.35;padding-right:4px}
 .formCheck{position:relative;flex:none;height:23px;width:23px;display:grid;place-items:center;color:white;background:#693ab4;border-radius:4px;outline:3px solid #e53922;outline-offset:5px;margin-right:5px;font-weight:800}
 .formLabel{position:relative;margin-top:20px;height:43px;border-radius:6px;padding:0 23px;display:inline-flex;align-items:center;justify-content:center;background:#6632ad;color:white;font-weight:650;font-size:15px;outline:3px solid #e53922;outline-offset:3px}
 .formDemo .formArrow,.formLabel .formArrow{position:absolute;width:65px;height:42px;inset:auto;left:10px;bottom:calc(100% + 1px);filter:drop-shadow(0 1px 0 #922312)}
+.formDemo .formArrow{width:55px;height:35px;left:10px;bottom:calc(100% - 3px)}
 .formLabel .formArrow{left:calc(100% + 12px);bottom:1px;transform:rotate(25deg)}
 .coachFoot{border-top:1px solid #d7c6a4;padding-bottom:env(safe-area-inset-bottom)}
 .coachNav{padding-block:13px 19px;display:grid;gap:9px;justify-items:center}
@@ -99,8 +102,8 @@ html:has(.coach[open]){overflow:hidden}
 .coachNext:hover{background:#78edc8}
 .coachNext:active{transform:translateY(2px);box-shadow:0 2px #172542}
 .coachNext svg{display:block;width:23px;height:23px}
-@media(max-height:680px){.coachBar{min-height:49px}.coachContent{padding-block:13px}.coachContent h2{font-size:23px}.coachContent p{font-size:15px;margin-top:7px}.coachContent .coachHint{margin-top:13px;font-size:14px}.coachFrame{margin-top:13px}.coachNav{padding-block:9px 13px;gap:6px}.coachNext{min-height:46px}.playShotGap{padding-block:7px}.formDemo{padding-block:14px}.formShot{padding:17px}}
-@media(max-height:485px) and (orientation:landscape){.coachBar{min-height:44px}.coachNav{display:flex;justify-content:space-between;gap:18px;padding-block:6px 11px}.coachNext{max-width:52%;min-height:42px}.coachContent{width:min(100%,910px);padding-inline:14px}.coachPage{display:grid;text-align:left;grid-template-columns:1fr 1fr;align-items:center;gap:0 18px}.coachPage h2{align-self:end}.coachContent p{margin-inline:0}.coachContent .coachHint{align-self:start}.coachFrame{grid-row:1/4;grid-column:2;margin:0 auto 5px}.groupShot,.playShot{width:min(100%,max(220px,calc(100dvh - 130px)))}.formShot{padding:14px}.formDemo{padding:9px 11px}.formLine{margin-top:16px}.formLabel{height:35px;margin-top:14px}}
+@media(max-height:680px){.coachBar{min-height:49px}.coachContent{padding-block:13px}.coachContent h2{font-size:23px}.coachContent p{font-size:15px;margin-top:7px}.coachContent .coachHint{margin-top:13px;font-size:14px}.coachFrame{margin-top:13px}.coachNav{padding-block:9px 13px;gap:6px}.coachNext{min-height:46px}.playShotGap{padding-block:9px 11px}.formDemo{padding-block:14px}.formShot{padding:17px}}
+@media(max-height:485px) and (orientation:landscape){.coachBar{min-height:44px}.coachNav{display:flex;justify-content:space-between;gap:18px;padding-block:6px 11px}.coachNext{max-width:52%;min-height:42px}.coachContent{width:min(100%,910px);padding-inline:14px}.coachPage{display:grid;text-align:left;grid-template-columns:1fr 1fr;align-items:center;gap:0 18px}.coachPage h2{align-self:end}.coachContent p{margin-inline:0}.coachContent .coachHint{align-self:start}.coachFrame{grid-row:1/4;grid-column:2;margin:0 auto 5px}.groupShot,.playShot{width:min(100%,max(220px,calc(100dvh - 130px)))}.formShot{padding:14px}.formDemo{padding:9px 11px}.formLine{margin-top:32px}.formLabel{height:35px;margin-top:14px}}
 </style></head><body><header><a href="/"><img src="/kg-studio.svg" alt="Kervan Games"></a><aside><span>PRINTER MASTER</span><button type="button" class="lang" aria-label="Türkçe / English"><span lang="tr">EN</span><span lang="en">TR</span></button></aside></header><main><div class="art"><svg class="world" viewBox="0 0 600 620" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
 <defs>
  <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="3" cy="3" r="2.3" fill="#122747" opacity=".18"/></pattern>
