@@ -50,6 +50,57 @@ section[data-platform="ios"] a.alt{color:#165f59}
  .panel .codeAlert strong{display:block;font-size:17px;line-height:1.24;font-weight:900;box-shadow:none;margin:0 0 3px;color:#172542}
  .codeAlert b{font-weight:900;white-space:nowrap}
  @media(max-width:480px){.panel .note.codeAlert{font-size:14px;padding:9px 10px 9px 39px}.panel .codeAlert strong{font-size:15px}.codeAlert svg{top:8px;left:8px;width:23px;height:23px}}
+html:has(.coach[open]){overflow:hidden}
+.coach:not([open]),.coach [hidden]{display:none!important}
+.coach{position:fixed;inset:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;overflow:hidden;overscroll-behavior:contain;padding:0;margin:0;border:none;background:#fff5df;color:#172542;font-family:inherit}
+.coach::backdrop{background:#172542}
+.coachShell{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.coachHead,.coachFoot{background:#fff5df;position:relative;z-index:1}
+.coachHead{background:#172542;color:#fff9ed;padding-top:env(safe-area-inset-top)}
+.coachBar,.coachNav,.coachContent{width:min(100%,672px);margin:auto;padding-inline:clamp(14px,4vw,28px)}
+.coachBar{display:flex;align-items:center;gap:14px;min-height:65px}
+.coachCount{font-size:14px;letter-spacing:.03em;font-weight:900;white-space:nowrap}
+.coachTrack{display:flex;gap:5px;flex:1;max-width:176px}
+.coachTrack i{background:#46536d;border-radius:8px;height:7px;flex:1}
+.coachTrack i.current{background:#ffc854}
+.coachTrack i.past{background:#66dec1}
+.coachClose{margin-right:-7px;margin-left:auto;border:0;background:none;border-radius:50%;width:44px;height:44px;display:grid;place-items:center}
+.coachClose:hover{background:#ffffff1a}
+.coachBody{overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;background:radial-gradient(#c6a97135 1px,transparent 1.2px) 0 0 / 16px 16px}
+.coachContent{padding-block:clamp(14px,2.5vh,26px);text-align:center;flex:none}
+.coachContent h2{font:900 clamp(24px,4.8vw,36px)/1.1 ui-rounded,'Avenir Next','Trebuchet MS',system-ui,sans-serif;letter-spacing:-.036em;margin:0;color:#162542}
+.coachContent p{font-size:clamp(15px,2.8vw,18px);font-weight:550;line-height:1.4;max-width:510px;margin:10px auto 0;color:#33445c;padding:0;text-wrap:pretty}
+.coachContent b{color:#10274a;font-weight:900}
+.coachContent .coachHint{font-size:clamp(14px,2.4vw,16px);font-weight:650;color:#465369;margin-top:17px}
+.coachFrame{position:relative;isolation:isolate;margin:20px auto 0;width:100%;overflow:hidden;border:3px solid #172542;border-radius:18px;background:white;box-shadow:0 5px 0 #172542;pointer-events:none;user-select:none;text-align:left}
+.coachFrame img{display:block;width:100%;height:auto}
+.coachFrame svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+.groupShot{width:min(100%,max(285px,calc((100dvh - 370px)*1.21)));aspect-ratio:1648 / 1358;box-sizing:content-box;max-width:calc(100% - 6px)}
+.groupShot .zoomJoin{position:absolute;left:40%;bottom:6.8%;width:48%;aspect-ratio:3.28;background-color:#fff;background-repeat:no-repeat;background-size:557% auto;background-position:91% 10.45%;border:3px solid #e13920;box-shadow:0 3px 0 #9e2816,0 0 0 3px white;border-radius:12px}
+.groupShot img{position:absolute;inset:0}
+.coachFrame .guideArrows{filter:drop-shadow(0 2px 0 rgba(115,27,9,.45))}
+.playShot{width:min(100%,max(262px,calc(100dvh - 380px)),394px);background:#f8f9fa}
+.playShotIntro{aspect-ratio:394 / 184;overflow:hidden}
+.playShotGap{display:flex;align-items:center;justify-content:center;gap:5px;margin:0 2.55%;padding:12px 4px 15px;border-top:2px dashed #c3cddd;font-size:15px;font-weight:850;color:#385174;background:white;line-height:1.15}
+.playShotGap span:last-child{font-size:23px;line-height:1;color:#1656ac}
+.playShotBottom{position:relative}
+.formShot{max-width:425px;background:#eeecfc;padding:clamp(16px,4vw,24px);font-family:system-ui,sans-serif}
+.formDemo{border:1px solid #d6d6df;border-radius:10px;background:white;border-top:8px solid #6941be;padding:17px 14px 23px;color:#252431;font-size:16px}
+.formDemo em{font-style:normal;color:#bf2516}
+.formLine{position:relative;display:flex;gap:12px;align-items:center;margin-top:22px;min-height:42px;font-size:14px;line-height:1.35;padding-right:4px}
+.formCheck{position:relative;flex:none;height:23px;width:23px;display:grid;place-items:center;color:white;background:#693ab4;border-radius:4px;outline:3px solid #e53922;outline-offset:5px;margin-right:5px;font-weight:800}
+.formLabel{position:relative;margin-top:20px;height:43px;border-radius:6px;padding:0 23px;display:inline-flex;align-items:center;justify-content:center;background:#6632ad;color:white;font-weight:650;font-size:15px;outline:3px solid #e53922;outline-offset:3px}
+.formDemo .formArrow,.formLabel .formArrow{position:absolute;width:65px;height:42px;inset:auto;left:10px;bottom:calc(100% + 1px);filter:drop-shadow(0 1px 0 #922312)}
+.formLabel .formArrow{left:calc(100% + 12px);bottom:1px;transform:rotate(25deg)}
+.coachFoot{border-top:1px solid #d7c6a4;padding-bottom:env(safe-area-inset-bottom)}
+.coachNav{padding-block:13px 19px;display:grid;gap:9px;justify-items:center}
+.coachNav small{color:#42516a;font-size:13px;line-height:1.25;font-weight:700;text-align:center}
+.coachNext{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:53px;background:#57e2ba;border:3px solid #172542;box-shadow:0 4px #172542,inset 0 3px #ffffff69;color:#13243f;font-size:19px;font-weight:900;border-radius:14px;text-decoration:none}
+.coachNext:hover{background:#78edc8}
+.coachNext:active{transform:translateY(2px);box-shadow:0 2px #172542}
+.coachNext svg{display:block;width:23px;height:23px}
+@media(max-height:680px){.coachBar{min-height:49px}.coachContent{padding-block:13px}.coachContent h2{font-size:23px}.coachContent p{font-size:15px;margin-top:7px}.coachContent .coachHint{margin-top:13px;font-size:14px}.coachFrame{margin-top:13px}.coachNav{padding-block:9px 13px;gap:6px}.coachNext{min-height:46px}.playShotGap{padding-block:7px}.formDemo{padding-block:14px}.formShot{padding:17px}}
+@media(max-height:485px) and (orientation:landscape){.coachBar{min-height:44px}.coachNav{display:flex;justify-content:space-between;gap:18px;padding-block:6px 11px}.coachNext{max-width:52%;min-height:42px}.coachContent{width:min(100%,910px);padding-inline:14px}.coachPage{display:grid;text-align:left;grid-template-columns:1fr 1fr;align-items:center;gap:0 18px}.coachPage h2{align-self:end}.coachContent p{margin-inline:0}.coachContent .coachHint{align-self:start}.coachFrame{grid-row:1/4;grid-column:2;margin:0 auto 5px}.groupShot,.playShot{width:min(100%,max(220px,calc(100dvh - 130px)))}.formShot{padding:14px}.formDemo{padding:9px 11px}.formLine{margin-top:16px}.formLabel{height:35px;margin-top:14px}}
 </style></head><body><header><a href="/"><img src="/kg-studio.svg" alt="Kervan Games"></a><aside><span>PRINTER MASTER</span><button type="button" class="lang" aria-label="Türkçe / English"><span lang="tr">EN</span><span lang="en">TR</span></button></aside></header><main><div class="art"><svg class="world" viewBox="0 0 600 620" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
 <defs>
  <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="3" cy="3" r="2.3" fill="#122747" opacity=".18"/></pattern>
@@ -104,6 +155,74 @@ section[data-platform="ios"] a.alt{color:#165f59}
 <p class="iosNote"><span lang="tr">iPhone için ücretsiz kodlar yakında. Kod bekliyorsan satın almadan tarayıcıda oynayabilirsin.</span><span lang="en">Free iPhone codes are coming soon. While you wait, play the browser demo for free.</span></p>
 </section></div></main>
 <footer><div><a href="mailto:kervangames@outlook.com"><span lang="tr">Destek</span><span lang="en">Support</span></a><a href="/printer-master-privacy.html"><span lang="tr">Gizlilik</span><span lang="en">Privacy</span></a></div><small>© Kervan Games</small></footer>
+<dialog class="coach" aria-labelledby="coachTitle1" aria-describedby="coachText1 coachHint1">
+ <div class="coachShell">
+  <div class="coachHead"><div class="coachBar">
+   <div class="coachCount"><span lang="tr">ADIM</span><span lang="en">STEP</span> <span id="coachNumber">1</span> / 3</div>
+   <div class="coachTrack" aria-hidden="true"><i></i><i></i><i></i></div>
+   <button type="button" class="coachClose" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div></div>
+  <div class="coachBody" tabindex="0">
+   <div class="coachContent">
+    <section class="coachPage" hidden>
+     <h2 id="coachTitle1"><span lang="tr">Google Grubuna katıl</span><span lang="en">Join the Google Group</span></h2>
+     <p id="coachText1"><span lang="tr">Play Store hesabınla <b>Gruba katıl</b> düğmesine dokun. Açılan pencerede tekrar onayla.</span><span lang="en">Use your Play Store account. Tap <b>Join group</b> next to the group name, then confirm in the pop-up.</span></p>
+     <div class="coachFrame groupShot" aria-hidden="true">
+      <img width="1648" height="1358" alt="" decoding="async">
+      <span class="zoomJoin"></span>
+      <svg class="guideArrows" viewBox="0 0 1648 1358" fill="none" stroke-linejoin="round" stroke-linecap="round">
+       <rect x="1236" y="125" width="285" height="102" rx="23" stroke="white" stroke-width="28"/>
+       <rect x="1236" y="125" width="285" height="102" rx="23" stroke="#df321d" stroke-width="15"/>
+       <path d="M1182 958Q1572 733 1418 268M1348 436L1418 268 1572 358" stroke="white" stroke-width="69"/>
+       <path d="M1182 958Q1572 733 1418 268M1348 436L1418 268 1572 358" stroke="#ea3e22" stroke-width="42"/>
+       <path d="M284 1138H595M509 1057L595 1138 509 1219" stroke="white" stroke-width="64"/>
+       <path d="M284 1138H595M509 1057L595 1138 509 1219" stroke="#ea3e22" stroke-width="39"/>
+      </svg>
+     </div>
+     <p class="coachHint" id="coachHint1"><span lang="tr">Düğme görünmüyorsa sayfayı sola kaydır. Katılınca buraya dön.</span><span lang="en">Can’t see the button? Swipe left to reveal it. Come back here after joining.</span></p>
+    </section>
+    <section class="coachPage" hidden>
+     <h2 id="coachTitle2"><span lang="tr">Google Play testine katıl</span><span lang="en">Join the Google Play test</span></h2>
+     <p id="coachText2"><span lang="tr">Sayfanın altındaki <b>Test kullanıcısı ol</b> düğmesine dokun. İngilizcede <b>Become a tester</b> yazar.</span><span lang="en">Scroll to the bottom of the invitation and tap <b>Become a tester</b>.</span></p>
+     <div class="coachFrame playShot" aria-hidden="true">
+      <div class="playShotIntro"><img src="./play-header.jpg" width="394" height="429" alt=""></div>
+      <div class="playShotGap"><span lang="tr">Aşağı kaydır</span><span lang="en">Scroll down</span><span>↓</span></div>
+      <div class="playShotBottom">
+       <img src="./play-action.jpg" width="394" height="137" alt="">
+       <svg class="guideArrows" viewBox="0 0 394 137" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <rect x="28" y="0" width="161" height="52" rx="26" stroke="#de361e" stroke-width="3.5"/>
+        <path d="M335 48Q278 10 204 26L228 6M204 26L232 42" stroke="white" stroke-width="15"/>
+        <path d="M335 48Q278 10 204 26L228 6M204 26L232 42" stroke="#e63a20" stroke-width="9"/>
+       </svg>
+      </div>
+     </div>
+     <p class="coachHint" id="coachHint2"><span lang="tr">Aynı hesabı kullan. Katılınca buraya dön ve kodunu iste. Lütfen 14 gün testte kal.</span><span lang="en">Use the same account, then return here to request your code. Please stay in the test for 14 days.</span></p>
+    </section>
+    <section class="coachPage" hidden>
+     <h2 id="coachTitle3"><span lang="tr">Ücretsiz kodunu iste</span><span lang="en">Request your free code</span></h2>
+     <p id="coachText3"><span lang="tr">Testte kullandığın hesabı kontrol et. <b>E-posta</b> kutusunu işaretle ve <b>Gönder</b> düğmesine dokun.</span><span lang="en">Check that you’re signed in with your test account. Tick the <b>Email</b> checkbox, then tap <b>Submit</b>.</span></p>
+     <div class="coachFrame formShot" aria-hidden="true">
+      <div class="formDemo">
+       <span lang="tr">E-posta</span><span lang="en">Email</span> <em>*</em>
+       <div class="formLine"><span class="formCheck">✓</span>
+        <span lang="tr">E-posta adresimi yanıtıma ekle</span><span lang="en">Include my email address with my response</span>
+        <svg class="formArrow" viewBox="0 0 65 42" fill="none" stroke="#e73d22" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M61 5Q26 3 6 34M9 16L6 34 24 30"/></svg>
+       </div>
+      </div>
+      <div class="formLabel"><span lang="tr">Gönder</span><span lang="en">Submit</span>
+       <svg class="formArrow" viewBox="0 0 65 42" fill="none" stroke="#e73d22" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M61 5Q26 3 6 34M9 16L6 34 24 30"/></svg>
+      </div>
+     </div>
+     <p class="coachHint" id="coachHint3"><span lang="tr">Formu gönderdiysen buraya dönüp <b>Kodumu Drive’da bul</b> bağlantısını aç.</span><span lang="en">Already submitted? Return here and tap <b>Find my code in Drive</b>.</span></p>
+    </section>
+   </div>
+  </div>
+  <div class="coachFoot"><div class="coachNav">
+   <small id="coachDestination"></small>
+   <a class="coachNext" rel="noopener noreferrer" target="_blank" aria-describedby="coachDestination" autofocus><span lang="tr">Devam</span><span lang="en">Continue</span><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
+  </div></div>
+ </div>
+</dialog>
 <script>
 setLang(document.documentElement.lang);
 const tabs=document.querySelectorAll('.switch a'),panels=document.querySelectorAll('[data-platform]');function select(){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const key=location.hash==='#ios'||(location.hash!=='#android'&&ios)?'ios':'android';for(const p of panels)p.hidden=p.dataset.platform!==key;for(const t of tabs)if(t.hash==='#'+key)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current')}
@@ -119,7 +238,71 @@ function guide(i){
   li.querySelectorAll('p span').forEach((s,k)=>{if(!s.dataset.base)s.dataset.base=s.textContent;s.textContent=i===n?help[n][k]:s.dataset.base});
  });
 }
-trail.forEach((li,i)=>li.querySelector('a').addEventListener('click',()=>{guide(i);try{sessionStorage.setItem('pm.test.last',String(i))}catch{}}));
+function openedStep(i){
+ guide(i);
+ try{sessionStorage.setItem('pm.test.last',String(i))}catch{}
+}
+(()=>{
+ const modal=document.querySelector('.coach');
+ const pages=[...modal.querySelectorAll('.coachPage')];
+ const track=[...modal.querySelectorAll('.coachTrack i')];
+ const go=modal.querySelector('.coachNext');
+ const cancel=modal.querySelector('.coachClose');
+ const targets=[
+  ['Google Gruplar açılacak','Opens Google Groups'],
+  ['Google Play açılacak','Opens Google Play'],
+  ['Kod talep formu açılacak','Opens the request form']
+ ];
+ let step=-1;
+ function loadGroupImage(){
+  const file=document.documentElement.lang==='tr'?'./group-tr.png':'./group-en.png';
+  const pic=modal.querySelector('.groupShot img');
+  if(pic.getAttribute('src')!==file){
+   pic.src=file;
+   modal.querySelector('.zoomJoin').style.backgroundImage='url("'+file+'")';
+  }
+ }
+ function dismiss(){if(modal.open)modal.close()}
+ function unavailable(){return panels[0].hidden||panels[0].classList.contains('sold')||!trail[0].isConnected}
+ function present(e,i,link){
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented)return;
+  if(unavailable()){e.preventDefault();return}
+  if(typeof modal.showModal!=='function'){openedStep(i);return}
+  const tr=document.documentElement.lang==='tr';
+  step=i;
+  if(i===0)loadGroupImage();
+  pages.forEach((p,n)=>{
+   p.hidden=n!==i;
+   track[n].classList.toggle('current',n===i);
+   track[n].classList.toggle('past',n<i);
+  });
+  modal.querySelector('#coachNumber').textContent=String(i+1);
+  modal.setAttribute('aria-labelledby','coachTitle'+(i+1));
+  modal.setAttribute('aria-describedby','coachText'+(i+1)+' coachHint'+(i+1));
+  cancel.setAttribute('aria-label',tr?'Kapat':'Close');
+  modal.querySelector('#coachDestination').textContent=targets[i][tr?0:1];
+  go.href=link.href;
+  modal.showModal();
+  modal.querySelector('.coachBody').scrollTop=0;
+  e.preventDefault();
+ }
+ trail.forEach((li,i)=>{
+  const link=li.querySelector('a');
+  if(typeof modal.showModal==='function')link.setAttribute('aria-haspopup','dialog');
+  link.addEventListener('click',e=>present(e,i,link));
+ });
+ go.addEventListener('click',e=>{
+  if(step<0||unavailable()){e.preventDefault();dismiss();return}
+  openedStep(step);
+  dismiss();
+ });
+ cancel.addEventListener('click',dismiss);
+ window.addEventListener('hashchange',dismiss);
+ new MutationObserver(()=>{if(modal.open&&unavailable())dismiss()})
+  .observe(panels[0],{attributes:true,attributeFilter:['class','hidden'],childList:true});
+ if(!unavailable())loadGroupImage();
+})();
+
 try{guide(Number(sessionStorage.getItem('pm.test.last')??-1))}catch{}
 if(Date.now()>=Date.parse('2027-01-25T23:00:00Z'))panels[0].innerHTML='<p class="note"><span lang="tr">Android kod kampanyası sona erdi. Teşekkürler!</span><span lang="en">The free Android code offer has ended. Thank you!</span></p>';
 
