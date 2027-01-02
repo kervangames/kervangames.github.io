@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172f51">
+<meta name="referrer" content="no-referrer">
+<title>Minor Majesty | Player support / Oyuncu desteği</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#172f51;--ink:#344f70;--gold:#ffcf41;--cream:#fff8e7;--blue:#1448a9;font:100%/1.55 ui-rounded,"Avenir Next","Trebuchet MS",system-ui,sans-serif;color:var(--navy);background:#0aa8af}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#24c9bb,transparent 76%),linear-gradient(140deg,#08a9b2,#098eab)}
+body::before{content:"";position:absolute;inset:0 0 auto;height:100vh;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='286' height='194' viewBox='0 0 286 194'%3E%3Cpath d='M18 38q5 -5 10 0t10 0t10 0M213 123q5 -5 10 0t10 0t10 0M101 143h11m-4 6h22M208 66h15' fill='none' stroke='%23e9ffec' stroke-linecap='round' stroke-width='3' opacity='.33'/%3E%3Cpath d='m74 96 2 7 6 2-6 2-2 7-2-7-6-2 6-2zm189-68 1.7 5 4.5 2-4.5 2-1.7 5-1.7-5-4.5-2 4.5-2z' fill='%23fffdea' opacity='.7'/%3E%3C/svg%3E");mask-image:linear-gradient(black,transparent);-webkit-mask-image:linear-gradient(black,transparent)}
+main{margin:auto;position:relative;max-width:46rem;padding:clamp(.85rem,3vw,1.65rem) clamp(.8rem,3.5vw,1.75rem) 3rem}
+a{color:var(--blue);font-weight:800;text-underline-offset:.19em;text-decoration-thickness:.09em}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px #123a76}
+.jump{position:absolute;top:0;left:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.word{display:block;max-width:100%;width:clamp(7.5rem,34vw,12rem);height:auto;filter:drop-shadow(0 3px 0 #08648466)}
+nav{display:flex;gap:.18rem;background:var(--navy);padding:.25rem;border-radius:1rem;box-shadow:0 4px #115678}
+nav a{display:flex;align-items:center;justify-content:center;min-height:2.75rem;min-width:2.75rem;color:white;padding:.38rem .9rem;text-decoration:none;border-radius:.77rem}
+nav a:hover{background:#244a77}
+#tr:target~main .en,#en:target~main .tr,html[lang=en] #tr:not(:target)~main .tr,html[lang=tr] #en:not(:target)~main .en{display:none}
+#tr:target~main [href="#tr"],#en:target~main [href="#en"],html[lang=en] #tr:not(:target)~main [href="#en"],html[lang=tr] #en:not(:target)~main [href="#tr"]{background:var(--gold);color:var(--navy)}
+article{border-radius:1.65rem;background:var(--cream);box-shadow:0 5px #dfc18b,0 10px #123557,0 21px 36px #06426752;overflow-wrap:anywhere}
+.banner{background:var(--navy);color:var(--cream);border-radius:1.56rem 1.56rem 0 0;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:1.2rem clamp(1.1rem,4.7vw,2rem);border-bottom:4px solid var(--gold)}
+.banner small{display:block;font-size:.8rem;line-height:1.3;letter-spacing:.1em;font-weight:850;color:var(--gold)}
+h1,h2{line-height:1.22;letter-spacing:-.02em;font-weight:850}
+h1{font-size:clamp(1.6rem,5.3vw,2.2rem);margin:.3rem 0 0;text-wrap:balance}
+.badge{display:block;width:clamp(3.9rem,15vw,5rem);height:auto;flex-shrink:0;overflow:hidden;border-radius:50%;background:#74ded4;border:3px solid var(--cream);box-shadow:0 4px #091e3c}
+section{padding:1.2rem 0;border-top:1px solid #e2d6b8}
+section:first-child{border:none;padding-top:0}
+section:last-child{padding-bottom:0}
+.text{padding:clamp(1.2rem,4.8vw,2rem)}
+h2{font-size:1.18rem;margin:0 0 .46rem}
+p{color:var(--ink);margin:0;font-weight:500}
+p+p{margin-top:.72rem}
+strong{font-weight:800;color:var(--navy)}
+.mail{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;max-width:100%;border-radius:.9rem;background:var(--gold);color:#3c311c;text-decoration:none;min-height:3rem;padding:.7rem 1rem;margin:.95rem 0 .34rem;box-shadow:0 4px #ce8025,inset 0 2px #ffea91;line-height:1.35}
+.mail:hover{background:#ffdb63}
+.mail svg{width:1.35rem;flex-shrink:0}
+.mail span{min-width:0}
+footer{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;padding:1.1rem clamp(1.2rem,4.8vw,2rem);border-radius:0 0 1.55rem 1.55rem;border-top:1px solid #e2d6b8;background:#f6ecd4}
+footer a{min-height:2.75rem;display:inline-flex;align-items:center}
+footer span{color:var(--ink);font-size:.87rem;font-weight:650}
+@media(max-width:33rem){.long{display:none}nav a{padding:.3rem .65rem}footer{gap:.18rem}.mail{font-size:.94rem;padding:.7rem .78rem;gap:.44rem}}
+@media(min-width:33.01rem){.short{display:none}}
+@media(max-width:22rem){.mail svg{display:none}.banner{padding:.95rem}.badge{width:3.5rem}h1{font-size:1.43rem}}
+@media print{body,:root{background:white}body::before,nav,.badge{display:none}article,.mail{box-shadow:none}.banner,.banner small{color:var(--navy)}main{padding:0}.word{width:8rem}section{break-inside:avoid}}
+</style>
+<script>
+function setLanguage() {
+  const hash = location.hash.slice(1);
+  const device = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+  const lang = hash === "tr" || hash === "en" ? hash : (/^tr(?:[-_]|$)/i.test(device) ? "tr" : "en");
+  document.documentElement.lang = lang;
+  const heading = document.querySelector("article."+lang+" h1");
+  if (heading) document.title = "Minor Majesty | " + heading.textContent;
+  document.querySelectorAll("nav a").forEach(a => {
+    if (a.lang === lang) a.setAttribute("aria-current","true");
+    else a.removeAttribute("aria-current");
+  });
+}
+setLanguage();
+addEventListener("hashchange",setLanguage);
+addEventListener("DOMContentLoaded",setLanguage);
+addEventListener("languagechange",setLanguage);
+</script>
+</head>
+<body>
+<span class="jump" id="tr" tabindex="-1"></span><span class="jump" id="en" tabindex="-1"></span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="badge"><path fill="#103593" d="M11 52C12 11 76 13 81 51Q94 67 82 80L33 91L12 78L17 73Q7 73 11 52Z"/><path fill="#22203e" d="M20 62L20 29L73 29Q77 52 81 67L87 74L62 82H22L17 72Z"/><path fill="#2057d9" d="M-8 104Q0 81 40 72H62Q85 74 107 104Z"/><path fill="#103593" d="M-7 104Q2 82 24 76L36 104ZM72 81L85 88L102 104H66Z"/><path fill="#fa899d" d="M40 63H59L62 79L50 91L37 78Z"/><path fill="#ffc1c7" d="M48 63H58L62 79L54 84L47 74Z"/><path fill="#eb2a25" d="M54 83Q76 71 99 61L91 74L102 77Q69 76 54 85Z"/><path fill="#ff581e" d="M36 70Q45 81 55 80L62 73L70 76Q62 90 53 92Q36 85 32 75Z"/><path fill="#fffcf1" d="M28 71L39 67Q40 82 59 103H43L30 87L36 86ZM59 68Q62 79 53 91L57 103L76 82L70 82L76 72Z"/><path fill="#dce1eb" d="M28 71Q35 87 58 103H43L30 87L36 86ZM54 90L76 72L70 82L76 82L57 103Z"/><path fill="#ffcf3d" d="M-1 92Q4 81 18 78L27 86L13 99Z"/><path fill="#f68e14" d="M0 93L20 83L27 86L13 99Z"/><path fill="#fa899d" d="M28 55Q16 46 23 42L30 43Z"/><path fill="#ffc1c7" d="M69 44Q78 40 77 47L72 55L69 58Z"/><path fill="#ffc1c7" d="M27 38L62 23L72 36Q77 58 59 70L52 73L44 72Q25 64 27 38Z"/><path fill="#ff9bb0" d="M27 38L52 31L48 53L53 56L51 73L44 72Q26 64 27 38Z"/><path fill="#fa899d" d="M50 56H56L53 48Z"/><path fill="#ff738d" d="M30 52L42 54L35 59ZM63 54L72 52L67 58Z"/><path fill="#22203e" d="M23 48Q15 25 42 23H69L78 43Q59 40 50 31Q44 40 27 42L29 53Z"/><g transform="translate(40 47)"><path fill="#22203e" d="M-8 0Q-3-10 7-3L10-4L6 1Z"/><circle fill="#22203e" cx="0" cy="0" r="6.05"/><circle fill="#fffcf1" cx="0" cy="0" r="4.5"/><circle fill="#00b89b" cx="1" cy="0" r="2.95"/><circle fill="#22203e" cx="1" cy="0" r="1.55"/><circle fill="#fffcf1" cx="0.1" cy="-1" r="0.84"/></g><g transform="translate(62 46.5)"><path fill="#22203e" d="M-8 0Q-3-10 7-3L10-4L6 1Z"/><circle fill="#22203e" cx="0" cy="0" r="6.05"/><circle fill="#fffcf1" cx="0" cy="0" r="4.5"/><circle fill="#00b89b" cx="1" cy="0" r="2.95"/><circle fill="#22203e" cx="1" cy="0" r="1.55"/><circle fill="#fffcf1" cx="0.1" cy="-1" r="0.84"/></g><path fill="none" stroke="#22203e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M33 39L38 37L46 40M57 39L64 36L68 37"/><path fill="#c41431" d="M42 60Q52 63 62 58Q54 72 42 60Z"/><path fill="#fff9e3" d="M44 60.5Q52 62.6 61 58.5Q55 65 45.5 62.5Z"/><circle fill="#fff9e3" cx="24" cy="56" r="5.3"/><circle fill="#0a2363" cx="24" cy="56" r="3.1"/><circle fill="#fff9e3" cx="75" cy="56" r="5.3"/><circle fill="#0a2363" cx="75" cy="56" r="3.1"/><path fill="#0a2363" d="M1 15Q16 24 25 15C33-3 61-4 72 14Q83 21 98 13Q90 40 69 33Q47 26 23 37Q13 36 1 15Z"/><path fill="#2057d9" d="M1 15Q16 24 25 15C33-3 61-4 72 14Q83 21 98 13Q85 32 71 25Q41 17 18 34Z"/><path fill="#508fff" d="M24 18Q41-8 62 7Q44 0 31 20L25 24L11 21Z"/><path fill="#ffcf3d" d="M1 15Q16 23 25 13C37-5 61-3 73 13Q84 20 98 13Q88 25 72 18C56 1 39 0 27 18Q12 29 1 15Z"/><path fill="#103593" d="M24 28Q43 15 73 24L75 35Q53 27 23 38Z"/><path fill="#ffcf3d" d="M22 33Q48 23 75 30L75 34Q49 28 23 37Z"/><circle fill="#f68e14" cx="48" cy="20" r="10"/><circle fill="#ffcf3d" cx="48" cy="19" r="9.5"/><circle fill="#0a2363" cx="48" cy="19" r="7.1"/><path fill="none" stroke="#fff6a5" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" d="M48 16V24M45 18H51M43.5 20Q48 27 52.5 20"/><circle fill="#fff6a5" cx="48" cy="15.4" r="2"/></g></defs></svg>
+<main>
+<header>
+<svg role="img" aria-label="Minor Majesty" class="word" viewBox="-295 -10 590 241" stroke-linejoin="round">
+    <g stroke="#13355b" stroke-width="7">
+      <path d="M-145 48L-214 59L-181 78L-202 115L-111 90Z M145 48L214 59L181 78L202 115L111 90Z" fill="#d63532"/>
+      <path d="M-148 38Q0 7 148 38L135 106Q0 82-135 106Z" fill="#f35136"/>
+      <path d="M-142 46Q0 16 142 46" fill="none" stroke="#ff9c49" stroke-width="5"/>
+      <path fill="#ffbd28" d="M-35 34L-47 6L-18 17L0-6L18 17L47 6L35 34Q0 29-35 34Z"/>
+      <path fill="#ffed8d" stroke="none" d="M-37 14L-18 21L0-1V10L-17 27L-32 25ZM18 21L37 14L32 20L17 26Z"/>
+      <path stroke="#ad511e" stroke-width="2" fill="#f45137" d="M0 9L8 19L0 28L-8 19Z"/>
+    </g>
+    <g transform="translate(0 38) scale(.535)">
+      <g transform="translate(0 4)" stroke="#a63525" stroke-width="7" fill="#a63525"><path fill-rule="evenodd" transform="translate(-192 7) rotate(-6 44.5 43)" d="M1 84V2H28L45 36 62 2H88V84H65V42L50 71H39L24 42V84Z"/><path fill-rule="evenodd" transform="translate(-97 2) rotate(-3 21.5 43)" d="M2 2H41V20H33V66H41V84H2V66H10V20H2Z"/><path fill-rule="evenodd" transform="translate(-48 0) rotate(0 37.5 43)" d="M1 84V2H24L51 45V2H74V84H51L24 44V84Z"/><path fill-rule="evenodd" transform="translate(33 2) rotate(3 39.5 43)" d="M39 0Q78 0 78 43T39 86Q1 86 1 43T39 0ZM39 21Q25 21 25 43T39 65Q54 65 54 43T39 21Z"/><path fill-rule="evenodd" transform="translate(118 8) rotate(6 37 43)" d="M1 84V2H39Q72 2 72 29Q72 45 56 52L74 84H46L32 58H25V84ZM25 21V39H37Q47 39 47 30T37 21Z"/></g>
+      <g fill="#fff4cc"><path fill-rule="evenodd" transform="translate(-192 7) rotate(-6 44.5 43)" d="M1 84V2H28L45 36 62 2H88V84H65V42L50 71H39L24 42V84Z"/><path fill-rule="evenodd" transform="translate(-97 2) rotate(-3 21.5 43)" d="M2 2H41V20H33V66H41V84H2V66H10V20H2Z"/><path fill-rule="evenodd" transform="translate(-48 0) rotate(0 37.5 43)" d="M1 84V2H24L51 45V2H74V84H51L24 44V84Z"/><path fill-rule="evenodd" transform="translate(33 2) rotate(3 39.5 43)" d="M39 0Q78 0 78 43T39 86Q1 86 1 43T39 0ZM39 21Q25 21 25 43T39 65Q54 65 54 43T39 21Z"/><path fill-rule="evenodd" transform="translate(118 8) rotate(6 37 43)" d="M1 84V2H39Q72 2 72 29Q72 45 56 52L74 84H46L32 58H25V84ZM25 21V39H37Q47 39 47 30T37 21Z"/></g>
+    </g>
+    <g transform="translate(0 91)">
+      <g transform="translate(0 9)" stroke="#10345a" stroke-width="17" fill="#10345a"><path fill-rule="evenodd" transform="translate(-271 15) rotate(-7 44.5 43)" d="M1 84V2H28L45 36 62 2H88V84H65V42L50 71H39L24 42V84Z"/><path fill-rule="evenodd" transform="translate(-177 5) rotate(-5 39 43)" d="M0 84L23 2H54L78 84H52L49 70H28L25 84ZM31 53H45L38 23Z"/><path fill-rule="evenodd" transform="translate(-94 1) rotate(-2 32 43)" d="M10 2H61V55Q61 86 28 86Q9 86 0 75L10 56Q20 65 27 65Q37 65 37 54V22H10Z"/><path fill-rule="evenodd" transform="translate(-25 0) rotate(0 31 43)" d="M2 2H61V22H26V34H56V52H26V64H61V84H2Z"/><path fill-rule="evenodd" transform="translate(42 2) rotate(3 35 43)" d="M65 9Q48 -1 28 1Q4 4 4 26C4 57 47 47 46 61Q44 73 9 56L0 76Q16 87 36 86Q70 86 70 59C70 32 27 36 27 24Q28 14 56 27Z"/><path fill-rule="evenodd" transform="translate(117 7) rotate(5 36 43)" d="M1 2H71V24H48V84H24V24H1Z"/><path fill-rule="evenodd" transform="translate(194 15) rotate(8 38.5 43)" d="M0 2H26L39 33 52 2H77L51 54V84H26V54Z"/></g>
+      <g stroke="#13355b" stroke-width="14" fill="#13355b"><path fill-rule="evenodd" transform="translate(-271 15) rotate(-7 44.5 43)" d="M1 84V2H28L45 36 62 2H88V84H65V42L50 71H39L24 42V84Z"/><path fill-rule="evenodd" transform="translate(-177 5) rotate(-5 39 43)" d="M0 84L23 2H54L78 84H52L49 70H28L25 84ZM31 53H45L38 23Z"/><path fill-rule="evenodd" transform="translate(-94 1) rotate(-2 32 43)" d="M10 2H61V55Q61 86 28 86Q9 86 0 75L10 56Q20 65 27 65Q37 65 37 54V22H10Z"/><path fill-rule="evenodd" transform="translate(-25 0) rotate(0 31 43)" d="M2 2H61V22H26V34H56V52H26V64H61V84H2Z"/><path fill-rule="evenodd" transform="translate(42 2) rotate(3 35 43)" d="M65 9Q48 -1 28 1Q4 4 4 26C4 57 47 47 46 61Q44 73 9 56L0 76Q16 87 36 86Q70 86 70 59C70 32 27 36 27 24Q28 14 56 27Z"/><path fill-rule="evenodd" transform="translate(117 7) rotate(5 36 43)" d="M1 2H71V24H48V84H24V24H1Z"/><path fill-rule="evenodd" transform="translate(194 15) rotate(8 38.5 43)" d="M0 2H26L39 33 52 2H77L51 54V84H26V54Z"/></g>
+      <g transform="translate(0 5)" fill="#ffb529"><path fill-rule="evenodd" transform="translate(-271 15) rotate(-7 44.5 43)" d="M1 84V2H28L45 36 62 2H88V84H65V42L50 71H39L24 42V84Z"/><path fill-rule="evenodd" transform="translate(-177 5) rotate(-5 39 43)" d="M0 84L23 2H54L78 84H52L49 70H28L25 84ZM31 53H45L38 23Z"/><path fill-rule="evenodd" transform="translate(-94 1) rotate(-2 32 43)" d="M10 2H61V55Q61 86 28 86Q9 86 0 75L10 56Q20 65 27 65Q37 65 37 54V22H10Z"/><path fill-rule="evenodd" transform="translate(-25 0) rotate(0 31 43)" d="M2 2H61V22H26V34H56V52H26V64H61V84H2Z"/><path fill-rule="evenodd" transform="translate(42 2) rotate(3 35 43)" d="M65 9Q48 -1 28 1Q4 4 4 26C4 57 47 47 46 61Q44 73 9 56L0 76Q16 87 36 86Q70 86 70 59C70 32 27 36 27 24Q28 14 56 27Z"/><path fill-rule="evenodd" transform="translate(117 7) rotate(5 36 43)" d="M1 2H71V24H48V84H24V24H1Z"/><path fill-rule="evenodd" transform="translate(194 15) rotate(8 38.5 43)" d="M0 2H26L39 33 52 2H77L51 54V84H26V54Z"/></g>
+      <g fill="#fff7d5"><path fill-rule="evenodd" transform="translate(-271 15) rotate(-7 44.5 43)" d="M1 84V2H28L45 36 62 2H88V84H65V42L50 71H39L24 42V84Z"/><path fill-rule="evenodd" transform="translate(-177 5) rotate(-5 39 43)" d="M0 84L23 2H54L78 84H52L49 70H28L25 84ZM31 53H45L38 23Z"/><path fill-rule="evenodd" transform="translate(-94 1) rotate(-2 32 43)" d="M10 2H61V55Q61 86 28 86Q9 86 0 75L10 56Q20 65 27 65Q37 65 37 54V22H10Z"/><path fill-rule="evenodd" transform="translate(-25 0) rotate(0 31 43)" d="M2 2H61V22H26V34H56V52H26V64H61V84H2Z"/><path fill-rule="evenodd" transform="translate(42 2) rotate(3 35 43)" d="M65 9Q48 -1 28 1Q4 4 4 26C4 57 47 47 46 61Q44 73 9 56L0 76Q16 87 36 86Q70 86 70 59C70 32 27 36 27 24Q28 14 56 27Z"/><path fill-rule="evenodd" transform="translate(117 7) rotate(5 36 43)" d="M1 2H71V24H48V84H24V24H1Z"/><path fill-rule="evenodd" transform="translate(194 15) rotate(8 38.5 43)" d="M0 2H26L39 33 52 2H77L51 54V84H26V54Z"/></g>
+    </g>
+    <path fill="#ffcb3e" stroke="#173557" stroke-width="6" d="M-192 204Q-116 187 0 187T192 204L170 211Q115 201 23 201L0 224L-23 201Q-115 201-170 211Z"/>
+    <path fill="#fff6c8" d="M0 177L6 191L22 197L6 202L0 217L-6 202L-22 197L-6 191Z"/>
+    <path fill="#fff8bd" d="M-244 45l6 17 15 5-15 5-6 17-6-17-15-5 15-5z M239 29l6 17 15 5-15 5-6 17-6-17-15-5 15-5z"/>
+   </svg>
+<nav aria-label="Dil / Language">
+<a href="#tr" lang="tr" hreflang="tr" aria-label="Türkçe"><span class="long">Türkçe</span><span class="short">TR</span></a>
+<a href="#en" lang="en" hreflang="en" aria-label="English"><span class="long">English</span><span class="short">EN</span></a>
+</nav>
+</header>
+<article class="en" lang="en">
+<div class="banner"><div><small>KERVAN GAMES</small><h1>Player support</h1></div><svg class="badge" viewBox="0 0 100 100" aria-hidden="true"><use href="#badge"/></svg></div>
+<div class="text">
+<section>
+<h2>Contact Kervan Games</h2>
+<p>Tell us which level you were playing and what you did just before the issue appeared. Your device model and iOS or iPadOS version can also help. You can send feedback and feature requests to the same address.</p>
+<a class="mail" href="mailto:kervangames@outlook.com"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span>kervangames@outlook.com</span></a>
+</section>
+<section>
+<h2>How do I resume a game?</h2>
+<p>Minor Majesty automatically saves your current match and campaign progress on your device. Tap <strong>Continue</strong> if you see it on the title screen. Starting a new match replaces your current one. Deleting the app removes your local saves.</p>
+</section>
+<section>
+<h2>How do I make my first move?</h2>
+<p>Tap <strong>Start campaign</strong> to open the map. Select <strong>Moontree</strong> and tap <strong>Play</strong>. Select the blue guard Mira points to, then tap the chest.</p>
+</section>
+<section>
+<h2>Why can’t I hear the game?</h2>
+<p>Open <strong>Music and sound</strong> in <strong>Settings</strong>. Music and effects have separate switches and volume sliders. Check both and make sure your device is out of Silent mode.</p>
+</section>
+<section>
+<h2>Can we play together?</h2>
+<p>Choose <strong>Pass &amp; play</strong> on the title screen. Two to four players can take turns on the same device without an internet connection.</p>
+</section>
+</div>
+<footer><a href="./minor-majesty-privacy.html#en">Privacy policy</a><span>Minor Majesty</span></footer>
+</article>
+<article class="tr" lang="tr">
+<div class="banner"><div><small>KERVAN GAMES</small><h1>Oyuncu desteği</h1></div><svg class="badge" viewBox="0 0 100 100" aria-hidden="true"><use href="#badge"/></svg></div>
+<div class="text">
+<section>
+<h2>Kervan Games’e ulaş</h2>
+<p>Bir sorunla karşılaştıysan hangi bölümde olduğunu ve sorun çıkmadan hemen önce ne yaptığını yaz. Cihaz modelini ve iOS ya da iPadOS sürümünü belirtmen de yardımcı olur. Önerilerini de aynı adrese gönderebilirsin.</p>
+<a class="mail" href="mailto:kervangames@outlook.com"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span>kervangames@outlook.com</span></a>
+</section>
+<section>
+<h2>Kaldığım yerden nasıl devam ederim?</h2>
+<p>Oyun, son maçını ve seferdeki ilerlemeni cihazına otomatik kaydeder. Açılışta <strong>Devam et</strong> görünüyorsa ona dokun. Yeni bir maça başlamak önceki maçın yerini alır. Oyunu silersen cihazındaki kayıtları da silersin.</p>
+</section>
+<section>
+<h2>İlk hamlemi nasıl yaparım?</h2>
+<p><strong>Sefere başla</strong> ile haritayı aç. <strong>Ay Ağacı</strong> bölümünde <strong>Başla</strong> düğmesine dokun. Mira’nın gösterdiği mavi muhafızı seç, ardından sandığa dokun.</p>
+</section>
+<section>
+<h2>Neden ses gelmiyor?</h2>
+<p><strong>Ayarlar</strong> içinden <strong>Müzik ve sesler</strong> bölümünü aç. Müzik ve efektleri ayrı ayrı açıp ses düzeylerini kontrol et. Cihazın sessiz modda olmadığından emin ol.</p>
+</section>
+<section>
+<h2>İki kişi nasıl oynarız?</h2>
+<p>Ana ekrandan <strong>Aynı cihazda</strong> seçeneğini aç. İki ila dört kişi tek cihazda sırayla oynayabilirsiniz. İnternet bağlantısı gerekmez.</p>
+</section>
+</div>
+<footer><a href="./minor-majesty-privacy.html#tr">Gizlilik politikası</a><span>Minor Majesty</span></footer>
+</article>
+</main>
+</body>
+</html>
